@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f294acad4a549d0bc75b8bc3e222d22, type: 3}
+  m_Name: Config_Gameplay_EntityContainer
+  m_EditorClassIdentifier: Assembly-CSharp::Template.Features.PrefabLoader.EntityConfig
+  _entries:
+  - _type: 2
+    _prefab:
+      m_AssetGUID: c6337a05ffd45794193bc3e6f01c1f6a
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+  - _type: 1
+    _prefab:
+      m_AssetGUID: 5892149f99d8c5148b8df22f47e59839
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+  - _type: 3
+    _prefab:
+      m_AssetGUID: bec9749bce405f549894f19c70baa4ac
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+  - _type: 4
+    _prefab:
+      m_AssetGUID: c5028d63d93bacd449193a3742362fe2
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+  - _type: 5
+    _prefab:
+      m_AssetGUID: d7ee7c0e326939e4593f386e2ef84719
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
