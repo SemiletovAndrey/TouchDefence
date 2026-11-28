@@ -27,8 +27,6 @@ namespace Template.Features.NewInputFeature
 
             _providers[type] = provider;
             
-            Debug.Log($"Creating provider for {type}");
-
             return provider;
         }
 
@@ -74,8 +72,6 @@ namespace Template.Features.NewInputFeature
 
         public void ClearSceneProviders()
         {
-            Debug.Log("Clearing scene providers");
-            
             foreach (var provider in _providers.Values)
             {
                 provider.Disable();

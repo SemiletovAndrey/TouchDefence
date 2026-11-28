@@ -50,7 +50,7 @@ namespace Gameplay.Features.EntityCore.Features.Scripts.Other.Recipes
                 .Add(new DeathProcessCurrentTime())
                 .Add(new TakeDamageRequest())
                 .Add(new TakeDamageEvent())
-                .Add(new ContactDetectingMask(Layers.CharactersMask))
+                .Add(new ContactDetectingMask(Layers.MainBuildingMask))
                 .Add(new ContactCollidersBuffer(64))
                 .Add(new ContactEntitiesBuffer(64))
                 .Add(new BodyContactDamage(_ghostEntityConfig.BodyContactDamage))

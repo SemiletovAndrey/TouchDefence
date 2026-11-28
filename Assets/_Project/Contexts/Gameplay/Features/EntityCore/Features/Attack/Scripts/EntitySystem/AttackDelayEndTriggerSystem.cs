@@ -49,6 +49,6 @@ namespace Gameplay.Features.EntityCore.Features.Attack
         private void OnStartAttack()
         {
             _alreadyAttack = false;
-        }       
+        }     
     }
 }

@@ -32,6 +32,7 @@ namespace Gameplay.Features.EntityCore.Features.Attack
         
         private void OnAttackRequest()
         {
+            Debug.Log($"Start attack");
             if (_canStartAttack.Evaluate())
             {
                 _inAttackProcess.Value = true;

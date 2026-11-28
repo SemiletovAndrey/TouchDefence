@@ -1,5 +1,4 @@
 ﻿using Gameplay.Features.LifeCycle;
-using Gameplay.Features.MainHero;
 using Gameplay.Features.Stages;
 using Gameplay.Scripts;
 using Persistance.Features.LevelProgression;
@@ -20,19 +19,17 @@ namespace Gameplay.Features.GameplayStates
         private readonly IDataProvider<PlayerData> _dataProvider;
         private readonly IGameStateMachine _gameStateMachine;
         private readonly IInputProviderManager _inputProviderManager;
-        private readonly IMainHeroHolderService _mainHeroHolderService;
 
         public GameplayStatesFactory(IPreparationTriggerService preparationTriggerService,
             IStageProviderService stageProviderService, ILevelProgressionService levelProgressionService, 
             IDataProvider<PlayerData> dataProvider,
-            IGameStateMachine gameStateMachine, IInputProviderManager inputProviderManager, IMainHeroHolderService mainHeroHolderService, ILevelSelectionService levelSelectionService)
+            IGameStateMachine gameStateMachine, IInputProviderManager inputProviderManager, ILevelSelectionService levelSelectionService)
         {
             _preparationTriggerService = preparationTriggerService;
             _stageProviderService = stageProviderService;
             _dataProvider = dataProvider;
             _gameStateMachine = gameStateMachine;
             _inputProviderManager = inputProviderManager;
-            _mainHeroHolderService = mainHeroHolderService;
             _levelSelectionService = levelSelectionService;
             _levelProgressionService = levelProgressionService;
         }
@@ -73,9 +70,7 @@ namespace Gameplay.Features.GameplayStates
             ICompositeCondition coreLoopToDefeatStateCondition = new CompositeCondition()
                 .Add(new FuncCondition(() =>
                 {
-                    if (_mainHeroHolderService.MainHero != null)
-                        return _mainHeroHolderService.MainHero.Get<IsDead>().Value;
-
+                    
                     return false;
                 }));
 

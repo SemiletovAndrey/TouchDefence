@@ -78,3 +78,4 @@ crashlytics-build.properties
 /Assets/Editor Default Resources/Firebase/
 /Assets/ExternalDependencyManager/
 /Assets/GeneratedLocalRepo/
+/Assets/google-services.json

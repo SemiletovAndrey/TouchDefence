@@ -17,7 +17,7 @@ namespace Gameplay.Features.Sensers
             _contacts = entity.Get<ContactCollidersBuffer>();
             _layerMask = entity.Get<ContactDetectingMask>().Value;
 
-            _body = entity.Get<BodyCollider>().Collider;
+            _body = entity.Get<BodyCapsuleCollider>().Collider;
         }
 
         public void OnFixedUpdate(float fixedDeltaTime)

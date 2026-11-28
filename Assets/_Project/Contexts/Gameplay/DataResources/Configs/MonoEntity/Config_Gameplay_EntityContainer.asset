@@ -41,9 +41,9 @@ MonoBehaviour:
       m_SubObjectType: 
       m_SubObjectGUID: 
       m_EditorAssetChanged: 0
-  - _type: 5
+  - _type: 6
     _prefab:
-      m_AssetGUID: d7ee7c0e326939e4593f386e2ef84719
+      m_AssetGUID: 41d6cc9df868d494881871305be27f85
       m_SubObjectName: 
       m_SubObjectType: 
       m_SubObjectGUID: 

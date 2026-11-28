@@ -1,0 +1,118 @@
+﻿using Contexts.Scripts.Utilities;
+using Gameplay.Features.AI;
+using Gameplay.Features.ApplyDamage;
+using Gameplay.Features.EntityCore.Features.Attack;
+using Gameplay.Features.LifeCycle;
+using Gameplay.Features.MovementFeature;
+using Gameplay.Features.Sensers;
+using Gameplay.Features.TeamsFeature;
+using Persistance.Features.EntityCore;
+using Template.Scripts.Utils;
+
+namespace Gameplay.Features.EntityCore
+{
+    public class BomberEntityRecipe : IEntityRecipe
+    {
+        private IColliderRegistryService _colliderRegistryService;
+
+        public BomberEntityRecipe(IColliderRegistryService colliderRegistryService)
+        {
+            _colliderRegistryService = colliderRegistryService;
+        }
+        
+        public EntityType Type => EntityType.Bomber;
+
+        public void Build(Entity entity)
+        {
+            entity
+                .Add(new MoveDirection())
+                .Add(new MoveSpeed(5))
+                .Add(new RotationDirection())
+                .Add(new RotationSpeed(900))
+                .Add(new IsMoving())
+                .AddSystem(new RigidbodyMovementSystem())
+                .AddSystem(new RigidbodyRotationSystem())
+                .AddSystem(new BodyContactsDetectingSystem())
+                .AddSystem(new BodyContactsEntitiesFilterSystem(_colliderRegistryService));
+
+            entity
+                .Add(new MaxHealth(1))
+                .Add(new CurrentHealth(1))
+                .Add(new IsDead(false))
+                .Add(new TakeDamageRequest())
+                .Add(new TakeDamageEvent())
+                .Add(new ContactDetectingMask(Layers.MainBuildingMask))
+                .Add(new ContactCollidersBuffer(64))
+                .Add(new ContactEntitiesBuffer(64))
+                .Add(new Team(TeamsType.Enemies))
+                .AddSystem(new ApplyDamageSystem())
+                .AddSystem(new DeathSystem())
+                .AddSystem(new DisableCollidersOnDeathSystem())
+                .AddSystem(new SelfReleaseSystem());
+            
+            //Attack
+            entity
+                .Add(new SplashTargetMask(Layers.MainBuildingMask))
+                .Add(new SplashAttackDamage(50))
+                .Add(new SplashAttackRadius(5))
+                .Add(new SplashHitCollidersBuffer(64))
+                .Add(new AttackProcessInitialTime(1.5f))
+                .Add(new AttackProcessCurrentTime())
+                .Add(new InAttackProcess())
+                .Add(new AttackDelayTime(1))
+                .Add(new StartAttackRequest())
+                .Add(new StartAttackEvent())
+                .Add(new EndAttackEvent())
+                .Add(new AttackDelayEndEvent())
+                .Add(new AttackCancelEvent())
+                .Add(new CurrentTarget())
+                .AddSystem(new StartAttackSystem())
+                .AddSystem(new AttackProcessTimerSystem())
+                .AddSystem(new EndAttackSystem())
+                .AddSystem(new AttackDelayEndTriggerSystem())
+                .AddSystem(new SplashAttackSystem(_colliderRegistryService))
+                .AddSystem(new SelfDestructAfterAttackSystem());
+
+            IsDead isDead = entity.Get<IsDead>();
+            IsMoving isMoving = entity.Get<IsMoving>();
+            CurrentHealth currentHealth = entity.Get<CurrentHealth>();
+            InAttackProcess inAttackProcess = entity.Get<InAttackProcess>();
+
+            CanMove canMove = new CanMove();
+            canMove.Add(new FuncCondition(() => !isDead.Value));
+
+            CanRotate canRotate = new CanRotate();
+            canRotate.Add(new FuncCondition(() => !isDead.Value));
+
+            MustDie mustDie = new MustDie();
+            mustDie.Add(new FuncCondition(() => currentHealth.Value <= 0));
+
+            MustSelfRelease mustSelfRelease = new MustSelfRelease();
+            mustSelfRelease.Add(new FuncCondition(() => isDead.Value));
+
+            CanApplyDamage canApplyDamage = new CanApplyDamage();
+            canApplyDamage.Add(new FuncCondition(() => !isDead.Value));
+
+            MustDieTriggers mustDieTriggers = new MustDieTriggers();
+            mustDieTriggers.On(currentHealth);
+
+            MustSelfReleaseTriggers mustSelfReleaseTriggers = new MustSelfReleaseTriggers();
+            mustSelfReleaseTriggers.On(isDead);
+            
+            CanStartAttack canStartAttack = new CanStartAttack();
+            canStartAttack.Add(new FuncCondition(() => !isDead.Value));
+            canStartAttack.Add(new FuncCondition(() => !inAttackProcess.Value));
+            canStartAttack.Add(new FuncCondition(() => !isMoving.Value));
+
+            entity
+                .Add(canMove)
+                .Add(canStartAttack)
+                .Add(canRotate)
+                .Add(mustDie)
+                .Add(mustSelfRelease)
+                .Add(canApplyDamage)
+                .Add(mustDieTriggers)
+                .Add(mustSelfReleaseTriggers);
+        }
+    }
+}

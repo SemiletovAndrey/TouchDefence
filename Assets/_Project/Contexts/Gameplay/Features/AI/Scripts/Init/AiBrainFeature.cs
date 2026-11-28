@@ -14,6 +14,7 @@ namespace Gameplay.Features.AI
             
             Container.BindInterfacesAndSelfTo<GhostBrainBuilder>().AsSingle();
             Container.BindInterfacesAndSelfTo<TeleportetBrainBuilder>().AsSingle();
+            Container.BindInterfacesAndSelfTo<BomberBrainBuilder>().AsSingle();
             
         }
     }

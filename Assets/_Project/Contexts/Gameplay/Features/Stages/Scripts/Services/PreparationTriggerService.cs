@@ -1,6 +1,5 @@
 ﻿using System;
 using Contexts.Scripts.Utilities.Reactive;
-using Gameplay.Features.MainHero;
 using Gameplay.Features.Sensers;
 using Persistance.Features.EntityCore;
 using Template.Scripts.Utils;
@@ -41,12 +40,7 @@ namespace Gameplay.Features.Stages
             for (int i = 0; i < _nextStageTriggerContacts.Count; i++)
             {
                 Entity contact = _nextStageTriggerContacts.Items[i];
-
-                if (contact.Has<IsMainHero>())
-                {
-                    _hasMainHeroContact.Value = true;
-                    return;
-                }
+                
             }
 
             _hasMainHeroContact.Value = false;

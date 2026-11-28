@@ -35,6 +35,7 @@ namespace Gameplay.Features.ApplyDamage
 
         private void OnDamageRequest(float damage)
         {
+            Debug.Log($"Damage request");
             if (damage < 0)
                 throw new ArgumentOutOfRangeException(nameof(damage));
             

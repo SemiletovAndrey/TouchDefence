@@ -15,6 +15,11 @@ MonoBehaviour:
   m_GroupName: GameplayEnities
   m_GUID: 58e22ea8feb8a9042bd48528391063ce
   m_SerializeEntries:
+  - m_GUID: 41d6cc9df868d494881871305be27f85
+    m_Address: Prefab_Entity_Bomber
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 5892149f99d8c5148b8df22f47e59839
     m_Address: Prefab_Entity_Ghost
     m_ReadOnly: 0

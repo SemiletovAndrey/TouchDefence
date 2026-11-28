@@ -2,7 +2,7 @@
 {
     public enum TeamsType
     {
-        MainHero = 0,
+        MainBuilding = 0,
         Enemies = 1,
     }
 }
