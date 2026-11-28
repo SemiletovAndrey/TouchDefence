@@ -153,15 +153,19 @@ PrefabInstance:
     - target: {fileID: 4838010239395573067, guid: 3181d85784d49ed4ca1ef04b0ccd3f47, type: 3}
       propertyPath: '_exposed.Array.data[2]'
       value: 
-      objectReference: {fileID: 1863980999231208599}
+      objectReference: {fileID: 5306305967266308050}
     - target: {fileID: 4838010239395573067, guid: 3181d85784d49ed4ca1ef04b0ccd3f47, type: 3}
       propertyPath: '_exposed.Array.data[3]'
       value: 
       objectReference: {fileID: 1863980999231208599}
     - target: {fileID: 4838010239395573067, guid: 3181d85784d49ed4ca1ef04b0ccd3f47, type: 3}
       propertyPath: _registrators.Array.size
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 4838010239395573067, guid: 3181d85784d49ed4ca1ef04b0ccd3f47, type: 3}
+      propertyPath: '_registrators.Array.data[0]'
+      value: 
+      objectReference: {fileID: 5306305967266308050}
     - target: {fileID: 5389213347726516393, guid: 3181d85784d49ed4ca1ef04b0ccd3f47, type: 3}
       propertyPath: m_Name
       value: Prefab_Entity_Castle
@@ -179,6 +183,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5389213347726516393, guid: 3181d85784d49ed4ca1ef04b0ccd3f47, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5199337880750397950}
+    - targetCorrespondingSourceObject: {fileID: 5389213347726516393, guid: 3181d85784d49ed4ca1ef04b0ccd3f47, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5306305967266308050}
   m_SourcePrefab: {fileID: 100100000, guid: 3181d85784d49ed4ca1ef04b0ccd3f47, type: 3}
 --- !u!114 &1863980999231208599 stripped
 MonoBehaviour:
@@ -237,3 +244,17 @@ CapsuleCollider:
   m_Height: 3.66
   m_Direction: 1
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &5306305967266308050
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3847784621037209593}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ab956ddaa5e4ad1a23f17cb5c93a19b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Persistance.Features.EntityCore.EntityColliders
+  _items:
+  - {fileID: 5199337880750397950}

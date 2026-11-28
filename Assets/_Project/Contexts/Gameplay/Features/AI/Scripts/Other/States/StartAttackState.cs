@@ -18,8 +18,7 @@ namespace Gameplay.Features.AI
         public override void Enter()
         {
             base.Enter();
-
-            Debug.Log($"START ATTACK STATE");
+            
             _startAttackRequest.Invoke();
         }
 

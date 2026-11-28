@@ -52,7 +52,6 @@ namespace Gameplay.Features.EntityCore.Features.Attack
 
         private void OnAttackDelayEnd()
         {
-            Debug.Log($"SPLASH ATTACK");
             _hitColliders.Count = Physics.OverlapSphereNonAlloc(
                 _center.position,
                 _radius.Value,
@@ -78,7 +77,6 @@ namespace Gameplay.Features.EntityCore.Features.Attack
                 if (target.Has<TakeDamageRequest>())
                 {
                     target.Get<TakeDamageRequest>().Invoke(_damage.Value);
-                    Debug.Log($"SPLASH ATTACH ENTITY {target} with damage {_damage}");
                 }
             }
         }

@@ -25,7 +25,6 @@ namespace Gameplay.Features.Enemy
 
         public AiStateMachine Build(Entity entity)
         {
-            Debug.Log($"Building {_defenseTargetService.Building}");
             return CreateBuildingAttackerStateMachine(entity, _defenseTargetService.Building);
         }
 
