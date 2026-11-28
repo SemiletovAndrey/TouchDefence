@@ -1,41 +1,45 @@
-﻿using Gameplay.Features.Stages;
+﻿using Cysharp.Threading.Tasks;
+using Gameplay.Features.Input;
 using Gameplay.Features.StateMachine;
 using Template.Features.NewInputFeature;
-using Template.Features.NewInputFeature.Scripts.Example;
-using UnityEngine;
 
 namespace Gameplay.Features.GameplayStates
 {
     public class PreparationState : State, IUpdatableState
     {
-        private readonly IPreparationTriggerService _preparationTriggerService;
         private readonly IInputProviderManager _inputProviderManager;
 
-        public PreparationState(IPreparationTriggerService preparationTriggerService, IInputProviderManager inputProviderManager)
+        private bool _isOver;
+        
+        public bool IsOver => _isOver;
+
+        public PreparationState(IInputProviderManager inputProviderManager)
         {
-            _preparationTriggerService = preparationTriggerService;
             _inputProviderManager = inputProviderManager;
         }
 
-        public override void Enter()
+        public async override void Enter()
         {
             base.Enter();
             
-            _inputProviderManager.EnableProvider<ArcheroInputProvider>();
-            
-            Vector3 nextStageTriggerPosition = Vector3.zero + Vector3.forward * 4;
-            _preparationTriggerService.Create(nextStageTriggerPosition);
+            _inputProviderManager.EnableProvider<DefenseInputProvider>();
+
+            await StartTimer();
         }
 
         public void Update(float deltaTime)
         {
-            _preparationTriggerService.Update(deltaTime);
         }
 
         public override void Exit()
         {
             base.Exit();
-            _preparationTriggerService.Cleanup();
+        }
+
+        private async UniTask StartTimer()
+        {
+            await UniTask.WaitForSeconds(3);
+            _isOver = true;
         }
     }
 }

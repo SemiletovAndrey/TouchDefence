@@ -1,6 +1,8 @@
-﻿using Gameplay.Features.LifeCycle;
+﻿using Gameplay.Features.DefenceBuilding;
+using Gameplay.Features.LifeCycle;
 using Gameplay.Features.Stages;
 using Gameplay.Scripts;
+using Persistance.Features.EntityCore;
 using Persistance.Features.LevelProgression;
 using Persistance.Features.User.Features.JsonUser;
 using Template.Features.DataStorage;
@@ -12,31 +14,41 @@ namespace Gameplay.Features.GameplayStates
 {
     public class GameplayStatesFactory : IGameplayStatesFactory
     {
-        private readonly IPreparationTriggerService _preparationTriggerService;
+        private const float RestDuration = 10f;
+
         private readonly IStageProviderService _stageProviderService;
+        private readonly IDefenseTargetService _defenseTargetService;
         private readonly ILevelProgressionService _levelProgressionService;
         private readonly ILevelSelectionService _levelSelectionService;
         private readonly IDataProvider<PlayerData> _dataProvider;
         private readonly IGameStateMachine _gameStateMachine;
         private readonly IInputProviderManager _inputProviderManager;
 
-        public GameplayStatesFactory(IPreparationTriggerService preparationTriggerService,
-            IStageProviderService stageProviderService, ILevelProgressionService levelProgressionService, 
+        public GameplayStatesFactory(IStageProviderService stageProviderService,
+            IDefenseTargetService defenseTargetService,
+            ILevelProgressionService levelProgressionService,
+            ILevelSelectionService levelSelectionService,
             IDataProvider<PlayerData> dataProvider,
-            IGameStateMachine gameStateMachine, IInputProviderManager inputProviderManager, ILevelSelectionService levelSelectionService)
+            IGameStateMachine gameStateMachine,
+            IInputProviderManager inputProviderManager)
         {
-            _preparationTriggerService = preparationTriggerService;
             _stageProviderService = stageProviderService;
+            _defenseTargetService = defenseTargetService;
+            _levelProgressionService = levelProgressionService;
+            _levelSelectionService = levelSelectionService;
             _dataProvider = dataProvider;
             _gameStateMachine = gameStateMachine;
             _inputProviderManager = inputProviderManager;
-            _levelSelectionService = levelSelectionService;
-            _levelProgressionService = levelProgressionService;
         }
 
+        public RestState CreateRestState()
+        {
+            return new RestState(RestDuration);
+        }
+        
         public PreparationState CreatePreparationState()
         {
-            return new PreparationState(_preparationTriggerService, _inputProviderManager);
+            return new PreparationState(_inputProviderManager);
         }
 
         public StageProcessState CreateStageProcessState()
@@ -58,31 +70,30 @@ namespace Gameplay.Features.GameplayStates
         public GameplayStateMachine CreateGameplayStateMachine()
         {
             GameplayStateMachine coreLoopState = CreateCoreLoopState();
-            
+
             DefeatState defeatState = CreateDefeatState();
             WinState winState = CreateWinState();
-
-            ICompositeCondition coreLoopToWinStateCondition = new CompositeCondition()
-                .Add(new FuncCondition(() => _preparationTriggerService.HasMainHeroContact.Value))
-                .Add(new FuncCondition(() => _stageProviderService.CurrentStageResult.Value == StageResults.Completed))
-                .Add(new FuncCondition(() => _stageProviderService.HasNextStage() == false));
-
+            
             ICompositeCondition coreLoopToDefeatStateCondition = new CompositeCondition()
                 .Add(new FuncCondition(() =>
                 {
-                    
-                    return false;
+                    Entity building = _defenseTargetService.Building;
+                    return building != null && building.Get<IsDead>().Value;
                 }));
+            
+            ICompositeCondition coreLoopToWinStateCondition = new CompositeCondition()
+                .Add(new FuncCondition(() => _stageProviderService.CurrentStageResult.Value == StageResults.Completed))
+                .Add(new FuncCondition(() => _stageProviderService.HasNextStage() == false));
 
             GameplayStateMachine gameplayCycle = new GameplayStateMachine();
-            
+
             gameplayCycle.AddState(coreLoopState);
             gameplayCycle.AddState(defeatState);
             gameplayCycle.AddState(winState);
             
-            gameplayCycle.AddTransition(coreLoopState, winState, coreLoopToWinStateCondition);
             gameplayCycle.AddTransition(coreLoopState, defeatState, coreLoopToDefeatStateCondition);
-            
+            gameplayCycle.AddTransition(coreLoopState, winState, coreLoopToWinStateCondition);
+
             return gameplayCycle;
         }
 
@@ -90,22 +101,29 @@ namespace Gameplay.Features.GameplayStates
         {
             PreparationState preparationState = CreatePreparationState();
             StageProcessState stageProcessState = CreateStageProcessState();
+            RestState restState = CreateRestState();
 
-            ICompositeCondition preparationStateCondition = new CompositeCondition()
-                .Add(new FuncCondition(() => _preparationTriggerService.HasMainHeroContact.Value))
+            ICompositeCondition preparationToStageCondition = new CompositeCondition()
+                .Add(new FuncCondition(() => preparationState.IsOver));
+
+            ICompositeCondition stageToRestCondition = new CompositeCondition()
+                .Add(new FuncCondition(() => _stageProviderService.CurrentStageResult.Value == StageResults.Completed))
+                .Add(new FuncCondition(() => _stageProviderService.HasNextStage()));
+            
+            ICompositeCondition restToStageCondition = new CompositeCondition()
+                .Add(new FuncCondition(() => restState.IsOver))
                 .Add(new FuncCondition(() => _stageProviderService.HasNextStage()));
 
-            FuncCondition stageProcessToPreparationCondition = new FuncCondition(() =>
-                _stageProviderService.CurrentStageResult.Value == StageResults.Completed);
-
             GameplayStateMachine coreLoopState = new GameplayStateMachine();
-            
+
             coreLoopState.AddState(preparationState);
             coreLoopState.AddState(stageProcessState);
-            
-            coreLoopState.AddTransition(preparationState, stageProcessState, preparationStateCondition);
-            coreLoopState.AddTransition(stageProcessState, preparationState, stageProcessToPreparationCondition);
-            
+            coreLoopState.AddState(restState);
+
+            coreLoopState.AddTransition(preparationState, stageProcessState, preparationToStageCondition);
+            coreLoopState.AddTransition(stageProcessState, restState, stageToRestCondition);
+            coreLoopState.AddTransition(restState, stageProcessState, restToStageCondition);
+
             return coreLoopState;
         }
     }

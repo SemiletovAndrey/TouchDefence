@@ -1,6 +1,7 @@
 ﻿using System.Threading;
 using Contexts.Gameplay;
 using Cysharp.Threading.Tasks;
+using Gameplay.Features.Input;
 using Gameplay.Scripts;
 using Persistance.Features.LevelProgression;
 using Template.Features.GameFlow.Scripts;
@@ -73,7 +74,7 @@ namespace Template.Gameplay
                 await _sceneLoader.Release(scene);
             }
             
-            _inputProviderManager.RemoveProvider<ArcheroInputProvider>();
+            _inputProviderManager.RemoveProvider<DefenseInputProvider>();
         }
     }
 }

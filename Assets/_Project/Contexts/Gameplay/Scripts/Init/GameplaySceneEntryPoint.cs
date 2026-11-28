@@ -3,6 +3,8 @@ using Contexts.Gameplay.Scripts;
 using Cysharp.Threading.Tasks;
 using Gameplay.Features.GameplayStates;
 using Gameplay.Features.Hud;
+using Gameplay.Features.Input;
+using Persistance.Features.EntityCore;
 using Persistance.Features.GameLoopFeature;
 using Template.Features.GameStateMachine;
 using Template.Features.NewInputFeature;
@@ -19,24 +21,27 @@ namespace Gameplay.Scripts
         private readonly GameplayLoopService _gameplayLoopService;
         private readonly IInputProviderManager _inputProviderManager;
         private readonly TestGameplay _testGameplay;
+        private readonly IEntityFactory _entityFactory;
 
         public GameplaySceneEntryPoint(IScreenNavigator screenNavigator, GameplayLoopService gameplayLoopService,
-            IGameplayStatesContext gameplayStatesContext, IInputProviderManager inputProviderManager, TestGameplay testGameplay)
+            IGameplayStatesContext gameplayStatesContext, IInputProviderManager inputProviderManager, TestGameplay testGameplay, IEntityFactory entityFactory)
         {
             _screenNavigator = screenNavigator;
             _gameplayLoopService = gameplayLoopService;
             _gameplayStatesContext = gameplayStatesContext;
             _inputProviderManager = inputProviderManager;
             _testGameplay = testGameplay;
+            _entityFactory = entityFactory;
         }
 
         public UniTask Enter(CancellationToken lifetime)
         {
             HandleInputProvider();
+            
+            _entityFactory.Create(EntityType.MainCastle, Vector3.zero);
 
             _screenNavigator.NavigateTo<HudItem, HudScreenPayload>(new());
-            //_gameplayStatesContext.Run();
-            _testGameplay.Run();
+            _gameplayStatesContext.Run();
             _gameplayLoopService.Run();
 
             return UniTask.CompletedTask;
@@ -44,7 +49,7 @@ namespace Gameplay.Scripts
 
         private void HandleInputProvider()
         {
-            _inputProviderManager.CreateProvider<ArcheroInputProvider>();
+            _inputProviderManager.CreateProvider<DefenseInputProvider>();
         }
     }
 }

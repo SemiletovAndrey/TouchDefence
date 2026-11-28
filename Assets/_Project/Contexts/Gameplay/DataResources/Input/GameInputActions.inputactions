@@ -148,6 +148,54 @@
                     "isPartOfComposite": false
                 }
             ]
+        },
+        {
+            "name": "Defence",
+            "id": "24e8aff1-ef43-4c3f-bf30-64ed01f40213",
+            "actions": [
+                {
+                    "name": "Click",
+                    "type": "Button",
+                    "id": "65b1075d-1f49-4ed1-8029-46b5b6ac5815",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Point",
+                    "type": "Value",
+                    "id": "c8901fb5-b8db-44a6-960f-e0ffff28fcce",
+                    "expectedControlType": "Vector2",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "2d0550ce-fc80-41c3-9e01-e566c50ff851",
+                    "path": "<Pointer>/press",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Click",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "793ca382-0b12-4438-afca-a4a4587b2d3a",
+                    "path": "<Pointer>/position",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Point",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
         }
     ],
     "controlSchemes": []

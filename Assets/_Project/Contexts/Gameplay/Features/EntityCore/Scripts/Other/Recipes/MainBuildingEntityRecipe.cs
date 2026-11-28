@@ -23,8 +23,7 @@ namespace Gameplay.Features.EntityCore.Features.Scripts.Other.Recipes
                 .Add(new Team(TeamsType.MainBuilding))
                 .Add(new IsMainBuilding())
                 .AddSystem(new ApplyDamageSystem())
-                .AddSystem(new DeathSystem())
-                .AddSystem(new SelfReleaseSystem());
+                .AddSystem(new DeathSystem());
 
             IsDead isDead = entity.Get<IsDead>();
             CurrentHealth currentHealth = entity.Get<CurrentHealth>();
@@ -38,26 +37,18 @@ namespace Gameplay.Features.EntityCore.Features.Scripts.Other.Recipes
             MustDie mustDie = new MustDie();
             mustDie.Add(new FuncCondition(() => currentHealth.Value <= 0));
 
-            MustSelfRelease mustSelfRelease = new MustSelfRelease();
-            mustSelfRelease.Add(new FuncCondition(() => isDead.Value));
-
             CanApplyDamage canApplyDamage = new CanApplyDamage();
             canApplyDamage.Add(new FuncCondition(() => !isDead.Value));
 
             MustDieTriggers mustDieTriggers = new MustDieTriggers();
             mustDieTriggers.On(currentHealth);
 
-            MustSelfReleaseTriggers mustSelfReleaseTriggers = new MustSelfReleaseTriggers();
-            mustSelfReleaseTriggers.On(isDead);
-
             entity
                 .Add(canMove)
                 .Add(canRotate)
                 .Add(mustDie)
-                .Add(mustSelfRelease)
                 .Add(canApplyDamage)
-                .Add(mustDieTriggers)
-                .Add(mustSelfReleaseTriggers);
+                .Add(mustDieTriggers);
         }
     }
 }
