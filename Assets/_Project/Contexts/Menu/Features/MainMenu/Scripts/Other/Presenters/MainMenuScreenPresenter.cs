@@ -5,6 +5,7 @@ using Persistance.Features.Wallet;
 using Template.Features.Popups;
 using Template.Features.Presenters;
 using Template.Features.ScreenNavigator;
+using UnityEngine;
 
 namespace Menu.Features.MainMenu
 {
@@ -15,18 +16,20 @@ namespace Menu.Features.MainMenu
         private readonly IPopupSystem _popupSystem;
         private readonly IPresenterFactory _presenterFactory;
         private readonly IScreenNavigator _screenNavigator;
+        private readonly ILevelProgressionService _levelProgressionService;
 
         private MainMenuScreenPayload _payload;
         private WalletPresenter _presenter;
 
         public MainMenuScreenPresenter(IMainMenuSystem menuSystem, IMainMenuView view, IPopupSystem popupSystem,
-            IPresenterFactory presenterFactory, IScreenNavigator screenNavigator)
+            IPresenterFactory presenterFactory, IScreenNavigator screenNavigator, ILevelProgressionService levelProgressionService)
         {
             _menuSystem = menuSystem;
             _view = view;
             _popupSystem = popupSystem;
             _presenterFactory = presenterFactory;
             _screenNavigator = screenNavigator;
+            _levelProgressionService = levelProgressionService;
         }
 
         public void Init()
@@ -46,7 +49,8 @@ namespace Menu.Features.MainMenu
 
         private void OnPlayClicked()
         {
-            _payload?.OnPlay?.Invoke();
+            int randomLevel = Random.Range(1, _levelProgressionService.GetCountLevels());
+            _payload?.OnPlay?.Invoke(randomLevel);
         }
 
         private void OnOpenPopupClicked()

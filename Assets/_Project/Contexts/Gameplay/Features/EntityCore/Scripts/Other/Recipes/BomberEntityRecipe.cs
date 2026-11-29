@@ -1,6 +1,7 @@
 ﻿using Contexts.Scripts.Utilities;
 using Gameplay.Features.AI;
 using Gameplay.Features.ApplyDamage;
+using Gameplay.Features.Enemy;
 using Gameplay.Features.EntityCore.Features.Attack;
 using Gameplay.Features.LifeCycle;
 using Gameplay.Features.MovementFeature;
@@ -9,26 +10,32 @@ using Gameplay.Features.TeamsFeature;
 using Persistance.Features.EntityCore;
 using Template.Scripts.Utils;
 
-namespace Gameplay.Features.EntityCore
+namespace Gameplay.Features.EntityCore.Features.Scripts.Other.Recipes
 {
     public class BomberEntityRecipe : IEntityRecipe
     {
-        private IColliderRegistryService _colliderRegistryService;
+        private readonly IColliderRegistryService _colliderRegistryService;
+        private readonly IEntityConfigService _entityConfigService;
+        
+        private BomberEntityConfig _bomberEntityConfig;
 
-        public BomberEntityRecipe(IColliderRegistryService colliderRegistryService)
+        public BomberEntityRecipe(IColliderRegistryService colliderRegistryService, IEntityConfigService entityConfigService)
         {
             _colliderRegistryService = colliderRegistryService;
+            _entityConfigService = entityConfigService;
         }
         
         public EntityType Type => EntityType.Bomber;
 
         public void Build(Entity entity)
         {
+            _bomberEntityConfig = _entityConfigService.Get<BomberEntityConfig>(Type);
+            
             entity
                 .Add(new MoveDirection())
-                .Add(new MoveSpeed(5))
+                .Add(new MoveSpeed(_bomberEntityConfig.MoveSpeed))
                 .Add(new RotationDirection())
-                .Add(new RotationSpeed(900))
+                .Add(new RotationSpeed(_bomberEntityConfig.RotationSpeed))
                 .Add(new IsMoving())
                 .AddSystem(new RigidbodyMovementSystem())
                 .AddSystem(new RigidbodyRotationSystem())
@@ -36,8 +43,8 @@ namespace Gameplay.Features.EntityCore
                 .AddSystem(new BodyContactsEntitiesFilterSystem(_colliderRegistryService));
 
             entity
-                .Add(new MaxHealth(1))
-                .Add(new CurrentHealth(1))
+                .Add(new MaxHealth(_bomberEntityConfig.MaxHealth))
+                .Add(new CurrentHealth(_bomberEntityConfig.MaxHealth))
                 .Add(new IsDead(false))
                 .Add(new TakeDamageRequest())
                 .Add(new TakeDamageEvent())
@@ -53,13 +60,13 @@ namespace Gameplay.Features.EntityCore
             //Attack
             entity
                 .Add(new SplashTargetMask(Layers.MainBuildingMask))
-                .Add(new SplashAttackDamage(50))
-                .Add(new SplashAttackRadius(5))
+                .Add(new SplashAttackDamage(_bomberEntityConfig.SplashDamage))
+                .Add(new SplashAttackRadius(_bomberEntityConfig.SplashRadius))
                 .Add(new SplashHitCollidersBuffer(64))
-                .Add(new AttackProcessInitialTime(1.5f))
+                .Add(new AttackProcessInitialTime(_bomberEntityConfig.AttackProcessTime))
                 .Add(new AttackProcessCurrentTime())
                 .Add(new InAttackProcess())
-                .Add(new AttackDelayTime(1))
+                .Add(new AttackDelayTime(_bomberEntityConfig.AttackDelayTime))
                 .Add(new StartAttackRequest())
                 .Add(new StartAttackEvent())
                 .Add(new EndAttackEvent())

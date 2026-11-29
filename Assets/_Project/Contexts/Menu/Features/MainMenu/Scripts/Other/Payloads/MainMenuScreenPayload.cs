@@ -5,9 +5,9 @@ namespace Menu.Features.MainMenu.Scripts
 {
     public class MainMenuScreenPayload : BaseNavigationItemPayload
     {
-        public Action OnPlay { get; }
+        public Action<int> OnPlay { get; }
         
-        public MainMenuScreenPayload(Action onPlay)
+        public MainMenuScreenPayload(Action<int> onPlay)
         {
             OnPlay = onPlay;
         }

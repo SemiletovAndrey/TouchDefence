@@ -12,8 +12,6 @@ namespace Gameplay.Features.AI
             BindAsSingle<IAiBrainContext, AiBrainContext>();
             BindAsSingle<IEnemyFactory, EnemyFactory>();
             
-            Container.BindInterfacesAndSelfTo<GhostBrainBuilder>().AsSingle();
-            Container.BindInterfacesAndSelfTo<TeleportetBrainBuilder>().AsSingle();
             Container.BindInterfacesAndSelfTo<BomberBrainBuilder>().AsSingle();
             
         }

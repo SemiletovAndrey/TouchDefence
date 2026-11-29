@@ -4,6 +4,7 @@ using Contexts.Scripts.Utilities.Reactive;
 using Gameplay.Features.AI;
 using Gameplay.Features.AI.Scripts;
 using Gameplay.Features.DefenceBuilding;
+using Gameplay.Features.EntityCore;
 using Gameplay.Features.EntityCore.Features.Attack;
 using Gameplay.Features.Sensers;
 using Persistance.Features.EntityCore;
@@ -15,23 +16,26 @@ namespace Gameplay.Features.Enemy
     public class BomberBrainBuilder : IBrainBuilder
     {
         private readonly IDefenseTargetService _defenseTargetService;
+        private readonly IEntityConfigService _entityConfigService;
+        
+        private BomberEntityConfig _bomberEntityConfig;
 
-        public BomberBrainBuilder(IDefenseTargetService defenseTargetService)
+        public BomberBrainBuilder(IDefenseTargetService defenseTargetService, IEntityConfigService entityConfigService)
         {
             _defenseTargetService = defenseTargetService;
+            _entityConfigService = entityConfigService;
         }
 
         public EntityType Type => EntityType.Bomber;
 
         public AiStateMachine Build(Entity entity)
         {
+            _bomberEntityConfig = _entityConfigService.Get<BomberEntityConfig>(EntityType.Bomber);
             return CreateBuildingAttackerStateMachine(entity, _defenseTargetService.Building);
         }
 
         private AiStateMachine CreateBuildingAttackerStateMachine(Entity entity, Entity building)
         {
-            const float ExplodeDistance = 2f;
-
             ReactiveVariable<Entity> currentTarget = entity.Get<CurrentTarget>();
             currentTarget.Value = building;
 
@@ -49,7 +53,7 @@ namespace Gameplay.Features.Enemy
                 Vector3 toTarget = target.Get<BodyTransform>().Transform.position - body.position;
                 toTarget.y = 0f;
 
-                return toTarget.magnitude <= ExplodeDistance;
+                return toTarget.magnitude <= _bomberEntityConfig.ExplodeDistance;
             });
 
             AiStateMachine stateMachine = new AiStateMachine(new List<IDisposable>());

@@ -1,13 +1,11 @@
 ﻿using System.Threading;
 using Contexts.Gameplay;
 using Cysharp.Threading.Tasks;
-using Gameplay.Features.Input;
-using Gameplay.Scripts;
+using Gameplay.Features.PlayerInput;
 using Persistance.Features.LevelProgression;
 using Template.Features.GameFlow.Scripts;
 using Template.Features.GameStateMachine;
 using Template.Features.NewInputFeature;
-using Template.Features.NewInputFeature.Scripts.Example;
 using Template.Features.SceneLoader;
 using Template.Features.UILoader;
 

@@ -3,12 +3,11 @@ using Contexts.Gameplay.Scripts;
 using Cysharp.Threading.Tasks;
 using Gameplay.Features.GameplayStates;
 using Gameplay.Features.Hud;
-using Gameplay.Features.Input;
+using Gameplay.Features.PlayerInput;
 using Persistance.Features.EntityCore;
 using Persistance.Features.GameLoopFeature;
 using Template.Features.GameStateMachine;
 using Template.Features.NewInputFeature;
-using Template.Features.NewInputFeature.Scripts.Example;
 using Template.Features.ScreenNavigator;
 using UnityEngine;
 
@@ -41,8 +40,9 @@ namespace Gameplay.Scripts
             _entityFactory.Create(EntityType.MainCastle, Vector3.zero);
 
             _screenNavigator.NavigateTo<HudItem, HudScreenPayload>(new());
-            _gameplayStatesContext.Run();
             _gameplayLoopService.Run();
+            //_gameplayStatesContext.Run();
+            _testGameplay.Run();
 
             return UniTask.CompletedTask;
         }

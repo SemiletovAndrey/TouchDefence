@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using Persistance.Features.User.Features.JsonUser;
+using Template.Features.Config.Local;
 using Template.Features.DataStorage;
 
 namespace Persistance.Features.LevelProgression
@@ -11,14 +12,21 @@ namespace Persistance.Features.LevelProgression
         private readonly List<int> _completedLevels = new List<int>();
 
         private IDataProvider<PlayerData> _playerDataProvider;
+        private readonly ILocalConfigService _localConfigService;
         
-        public LevelProgressionService(IDataProvider<PlayerData> playerDataProvider)
+        private LevelsListConfig _levelsListConfig;
+
+        public LevelProgressionService(IDataProvider<PlayerData> playerDataProvider, ILocalConfigService localConfigService)
         {
             _playerDataProvider = playerDataProvider;
+            
+            _localConfigService = localConfigService;
         }
         
         public void Init()
         {
+            _levelsListConfig = _localConfigService.GetConfig<LevelsListConfig>();
+            
             _playerDataProvider.RegisterWriter(this);
             _playerDataProvider.RegisterReader(this);
         }
@@ -45,6 +53,11 @@ namespace Persistance.Features.LevelProgression
         public bool CanPlayLevel(int level)
         {
             return level == FirstLevel ||  PreviousLevelIsCompleted(level);
+        }
+
+        public int GetCountLevels()
+        {
+            return _levelsListConfig.LevelConfigs.Count;
         }
 
         public void ReadFrom(PlayerData data)

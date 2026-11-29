@@ -24,5 +24,23 @@ namespace Gameplay.Features.EntityCore
             request.Invoke(damage);
             return true;
         }
+        
+        public static bool TryTakeAttackFrom(Entity source, Entity damageable)
+        {
+            if (damageable.TryGet<TakeDamageRequest>(out TakeDamageRequest request) == false)
+            {
+                return false;
+            }
+
+            if (source.TryGet<Team>(out var sourceTeam) && damageable.TryGet<Team>(out var damageTeam))
+            {
+                if (sourceTeam.Value == damageTeam.Value)
+                {
+                    return false;
+                }
+            }
+            
+            return true;
+        }
     }
 }

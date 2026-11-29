@@ -8,7 +8,6 @@ namespace Gameplay.Features.Stages
         {
             BindAsSingle<IStagesFactory, StagesFactory>();
             BindAsSingle<IStageProviderService, StageProviderService>();
-            BindAsSingle<IPreparationTriggerService, PreparationTriggerService>();
         }
     }
 }

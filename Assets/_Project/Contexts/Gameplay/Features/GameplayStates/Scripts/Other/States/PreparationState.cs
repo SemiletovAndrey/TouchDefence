@@ -1,5 +1,5 @@
 ﻿using Cysharp.Threading.Tasks;
-using Gameplay.Features.Input;
+using Gameplay.Features.PlayerInput;
 using Gameplay.Features.StateMachine;
 using Template.Features.NewInputFeature;
 

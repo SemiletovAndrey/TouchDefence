@@ -9,9 +9,10 @@ namespace Gameplay.Features.EntityCore
         {
             BindAsSingle<IEntityConfigService, EntityConfigService>();
             
-            Container.BindInterfacesTo<GhostEntityRecipe>().AsSingle();
             Container.BindInterfacesTo<MainBuildingEntityRecipe>().AsSingle();
             Container.BindInterfacesTo<BomberEntityRecipe>().AsSingle();
+            Container.BindInterfacesTo<ExplosionEntityRecipe>().AsSingle();
+            Container.BindInterfacesTo<MineEntityRecipe>().AsSingle();
         }
     }
 }

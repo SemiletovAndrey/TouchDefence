@@ -10,13 +10,24 @@ namespace Gameplay.Features.EntityCore.Features.Scripts.Other.Recipes
 {
     public class MainBuildingEntityRecipe : IEntityRecipe
     {
+        private readonly IEntityConfigService _entityConfigService;
+        
+        private MainCastleEntityConfig _mainCastleEntityConfig;
+
+        public MainBuildingEntityRecipe(IEntityConfigService entityConfigService)
+        {
+            _entityConfigService = entityConfigService;
+        }
+
         public EntityType Type => EntityType.MainCastle;
         
         public void Build(Entity entity)
         {
+            _mainCastleEntityConfig = _entityConfigService.Get<MainCastleEntityConfig>(Type);
+            
             entity
-                .Add(new MaxHealth(100))
-                .Add(new CurrentHealth(100))
+                .Add(new MaxHealth(_mainCastleEntityConfig.MaxHealth))
+                .Add(new CurrentHealth(_mainCastleEntityConfig.MaxHealth))
                 .Add(new IsDead(false))
                 .Add(new TakeDamageRequest())
                 .Add(new TakeDamageEvent())

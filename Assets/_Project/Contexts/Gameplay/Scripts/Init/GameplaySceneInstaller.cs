@@ -3,6 +3,8 @@ using Gameplay.Features.AI;
 using Gameplay.Features.DefenceBuilding;
 using Gameplay.Features.EntityCore;
 using Gameplay.Features.GameplayStates;
+using Gameplay.Features.PlayerActions;
+using Gameplay.Features.PlayerInput;
 using Gameplay.Features.Stages;
 using Persistance.Features.EntityCore;
 using Persistance.Features.GameLoopFeature;
@@ -28,6 +30,7 @@ namespace Gameplay.Scripts
             Container.BindInterfacesAndSelfTo<GameplaySceneEntryPoint>().AsSingle().NonLazy();
 
             Container.Bind<TestGameplay>().FromInstance(_testGameplay).AsSingle();
+            Container.Bind<Camera>().FromInstance(Camera.main).AsSingle();
         }
 
         protected override void AddFeatures()
@@ -40,6 +43,8 @@ namespace Gameplay.Scripts
             AddFeature<GameplayStatesFeature>();
             AddFeature<StageFeature>();
             AddFeature<DefenceBuildingFeature>();
+            AddFeature<PlayerInputFeature>();
+            AddFeature<PlayerActionsFeature>();
         }
     }
 }

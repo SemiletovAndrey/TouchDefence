@@ -1,11 +1,14 @@
-﻿using System.Threading;
+﻿using System;
+using System.Threading;
 using Contexts.Gameplay;
 using Cysharp.Threading.Tasks;
 using Gameplay.Features.Hud;
 using Menu.Features.MainMenu.Scripts;
+using Persistance.Features.LevelProgression;
 using Template.Features.GameStateMachine;
 using Template.Features.ScreenNavigator;
 using Template.Gameplay;
+using Random = UnityEngine.Random;
 
 namespace Menu.Scripts
 {
@@ -33,9 +36,9 @@ namespace Menu.Scripts
                 .NavigateTo<HudItem, HudScreenPayload>(new());
         }
 
-        private void OnPlay()
+        private void OnPlay(int level)
         {
-            _stateMachine.Enter<GameplayState, GamePlayStatePayloads>(new(1));
+            _stateMachine.Enter<GameplayState, GamePlayStatePayloads>(new (level));
         }
     }
 }

@@ -1,8 +1,6 @@
-﻿using Gameplay.Features.Input;
+﻿using Gameplay.Features.PlayerInput;
 using Gameplay.Features.StateMachine;
 using Template.Features.NewInputFeature;
-using Template.Features.NewInputFeature.Scripts.Example;
-using UnityEngine;
 
 namespace Gameplay.Features.GameplayStates
 {

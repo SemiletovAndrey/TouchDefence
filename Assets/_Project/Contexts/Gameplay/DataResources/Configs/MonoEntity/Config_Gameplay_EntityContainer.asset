@@ -13,37 +13,30 @@ MonoBehaviour:
   m_Name: Config_Gameplay_EntityContainer
   m_EditorClassIdentifier: Assembly-CSharp::Template.Features.PrefabLoader.EntityConfig
   _entries:
-  - _type: 2
+  - _type: 1
     _prefab:
       m_AssetGUID: c6337a05ffd45794193bc3e6f01c1f6a
       m_SubObjectName: 
       m_SubObjectType: 
       m_SubObjectGUID: 
       m_EditorAssetChanged: 0
-  - _type: 1
-    _prefab:
-      m_AssetGUID: 5892149f99d8c5148b8df22f47e59839
-      m_SubObjectName: 
-      m_SubObjectType: 
-      m_SubObjectGUID: 
-      m_EditorAssetChanged: 0
-  - _type: 3
+  - _type: 2
     _prefab:
       m_AssetGUID: bec9749bce405f549894f19c70baa4ac
       m_SubObjectName: 
       m_SubObjectType: 
       m_SubObjectGUID: 
       m_EditorAssetChanged: 0
-  - _type: 4
+  - _type: 3
     _prefab:
-      m_AssetGUID: c5028d63d93bacd449193a3742362fe2
+      m_AssetGUID: 41d6cc9df868d494881871305be27f85
       m_SubObjectName: 
       m_SubObjectType: 
       m_SubObjectGUID: 
       m_EditorAssetChanged: 0
-  - _type: 6
+  - _type: 4
     _prefab:
-      m_AssetGUID: 41d6cc9df868d494881871305be27f85
+      m_AssetGUID: 53cd81391af28af4ebf8565add76bda2
       m_SubObjectName: 
       m_SubObjectType: 
       m_SubObjectGUID: 
