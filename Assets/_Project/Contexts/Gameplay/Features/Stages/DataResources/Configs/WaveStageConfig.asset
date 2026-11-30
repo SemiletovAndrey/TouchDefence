@@ -17,9 +17,5 @@ MonoBehaviour:
   <SummaryTimeWave>k__BackingField: 6
   <Radius>k__BackingField: 8
   <EnemyItemConfigs>k__BackingField:
-  - <EntityType>k__BackingField: 6
-  - <EntityType>k__BackingField: 6
-  - <EntityType>k__BackingField: 6
-  - <EntityType>k__BackingField: 6
-  - <EntityType>k__BackingField: 6
-  - <EntityType>k__BackingField: 6
+  - <EntityType>k__BackingField: 3
+  - <EntityType>k__BackingField: 3

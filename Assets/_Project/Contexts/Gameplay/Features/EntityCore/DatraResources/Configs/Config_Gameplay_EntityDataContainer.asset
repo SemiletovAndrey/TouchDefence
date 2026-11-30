@@ -13,8 +13,6 @@ MonoBehaviour:
   m_Name: Config_Gameplay_EntityDataContainer
   m_EditorClassIdentifier: Assembly-CSharp::Persistance.Features.EntityCore.EntityDataConfig
   _entries:
-  - _type: 1
-    _config: {fileID: 11400000, guid: a278bf3990204da42a420d311e699b7e, type: 2}
   - _type: 2
     _config: {fileID: 11400000, guid: 93d179ffd1c8e224da4066cdff7cd8fd, type: 2}
   - _type: 3

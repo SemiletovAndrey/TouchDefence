@@ -1,4 +1,5 @@
-﻿using Gameplay.Features.Stages;
+﻿using Gameplay.Features.PlayerActions;
+using Gameplay.Features.Stages;
 using Gameplay.Features.StateMachine;
 
 namespace Gameplay.Features.GameplayStates
@@ -6,10 +7,14 @@ namespace Gameplay.Features.GameplayStates
     public class StageProcessState : State, IUpdatableState
     {
         private readonly IStageProviderService _stageProviderService;
+        private readonly IClickRouter _clickRouter;
+        private readonly ExplosionClickAction _explosionClickAction;
 
-        public StageProcessState(IStageProviderService stageProviderService)
+        public StageProcessState(IStageProviderService stageProviderService, IClickRouter clickRouter, ExplosionClickAction explosionClickAction)
         {
             _stageProviderService = stageProviderService;
+            _clickRouter = clickRouter;
+            _explosionClickAction = explosionClickAction;
         }
 
         public override void Enter()
@@ -18,6 +23,8 @@ namespace Gameplay.Features.GameplayStates
             
             _stageProviderService.SwitchToNextStage();
             _stageProviderService.StartCurrent();
+            
+            _clickRouter.SetAction(_explosionClickAction);
         }
 
         public void Update(float deltaTime)

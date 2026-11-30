@@ -41,8 +41,8 @@ namespace Gameplay.Scripts
 
             _screenNavigator.NavigateTo<HudItem, HudScreenPayload>(new());
             _gameplayLoopService.Run();
-            //_gameplayStatesContext.Run();
-            _testGameplay.Run();
+            _gameplayStatesContext.Run();
+            //_testGameplay.Run();
 
             return UniTask.CompletedTask;
         }

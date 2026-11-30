@@ -1,9 +1,6 @@
 ﻿using Cysharp.Threading.Tasks;
 using Gameplay.Features.StateMachine;
-using Gameplay.Scripts;
 using Persistance.Features.LevelProgression;
-using Persistance.Features.User.Features.JsonUser;
-using Template.Features.DataStorage;
 using Template.Features.GameStateMachine;
 using Template.Features.NewInputFeature;
 using UnityEngine;
@@ -12,18 +9,14 @@ namespace Gameplay.Features.GameplayStates
 {
     public class WinState : EndGameState, IUpdatableState
     {
-        private readonly ILevelProgressionService _levelProgressionService;
-        private readonly ILevelSelectionService _levelSelectionService;
-        private readonly IDataProvider<PlayerData> _dataProvider;
+        private readonly ILevelCompletionService _levelCompletionService;
         private readonly IGameStateMachine _gameStateMachine;
 
-        public WinState(IInputProviderManager inputProviderManager, ILevelProgressionService levelProgressionService,
-            ILevelSelectionService levelSelectionService, IDataProvider<PlayerData> dataProvider,
+        public WinState(IInputProviderManager inputProviderManager,
+            ILevelCompletionService levelCompletionService,
             IGameStateMachine gameStateMachine) : base(inputProviderManager)
         {
-            _levelProgressionService = levelProgressionService;
-            _levelSelectionService = levelSelectionService;
-            _dataProvider = dataProvider;
+            _levelCompletionService = levelCompletionService;
             _gameStateMachine = gameStateMachine;
         }
 
@@ -31,11 +24,9 @@ namespace Gameplay.Features.GameplayStates
         {
             base.Enter();
 
-            Debug.Log($"WIN");
+            Debug.Log("WIN");
 
-            _levelProgressionService.AddLevelToCompleted(_levelSelectionService.Level);
-
-            _dataProvider.SaveAsync().Forget();
+            _levelCompletionService.CompleteAsync().Forget();
 
             ResetToMenu().Forget();
         }

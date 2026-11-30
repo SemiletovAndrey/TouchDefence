@@ -14,3 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Persistance.Features.LevelProgression.LevelConfig
   _stageConfigs:
   - {fileID: 11400000, guid: c3eb78962ba8e7343937f15caf1ab58f, type: 2}
+  - {fileID: 11400000, guid: c3eb78962ba8e7343937f15caf1ab58f, type: 2}
+  <MainCastleEntityConfig>k__BackingField: {fileID: 11400000, guid: a278bf3990204da42a420d311e699b7e, type: 2}
+  <RestDuration>k__BackingField: 10
+  <WinRewardGold>k__BackingField: 100

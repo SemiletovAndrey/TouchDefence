@@ -1,10 +1,11 @@
 {
   "WalletData": {
-    "Gold": 200,
+    "Gold": 300,
     "Diamond": 10,
     "None": 0
   },
   "CompletedLevels": [
-    1
+    1,
+    3
   ]
 }

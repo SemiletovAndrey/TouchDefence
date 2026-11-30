@@ -9,6 +9,8 @@ namespace Persistance.Features.LevelProgression
         {
             BindAsSingle<ILevelProgressionService, LevelProgressionService>();
             BindAsSingle<ILevelSelectionService, LevelSelectionService>();
+            BindAsSingle<ICurrentLevelService, CurrentLevelService>();
+            BindAsSingle<ILevelCompletionService, LevelCompletionService>();
         }
 
         protected override UniTask InitServices()

@@ -4,30 +4,34 @@ using Gameplay.Features.LifeCycle;
 using Gameplay.Features.MovementFeature;
 using Gameplay.Features.TeamsFeature;
 using Persistance.Features.EntityCore;
+using Persistance.Features.LevelProgression;
+using Template.Features.Config.Local;
 using Template.Scripts.Utils;
 
 namespace Gameplay.Features.EntityCore.Features.Scripts.Other.Recipes
 {
     public class MainBuildingEntityRecipe : IEntityRecipe
     {
-        private readonly IEntityConfigService _entityConfigService;
+        private readonly ILocalConfigService _localConfigService;
+        private readonly ILevelSelectionService _levelSelectionService;
         
-        private MainCastleEntityConfig _mainCastleEntityConfig;
+        private LevelConfig _levelConfig;
 
-        public MainBuildingEntityRecipe(IEntityConfigService entityConfigService)
+        public MainBuildingEntityRecipe(ILocalConfigService localConfigService, ILevelSelectionService levelSelectionService)
         {
-            _entityConfigService = entityConfigService;
+            _localConfigService = localConfigService;
+            _levelSelectionService = levelSelectionService;
         }
 
         public EntityType Type => EntityType.MainCastle;
         
         public void Build(Entity entity)
         {
-            _mainCastleEntityConfig = _entityConfigService.Get<MainCastleEntityConfig>(Type);
+            _levelConfig = _localConfigService.GetConfig<LevelsListConfig>().GetBy(_levelSelectionService.Level);
             
             entity
-                .Add(new MaxHealth(_mainCastleEntityConfig.MaxHealth))
-                .Add(new CurrentHealth(_mainCastleEntityConfig.MaxHealth))
+                .Add(new MaxHealth(_levelConfig.MainCastleEntityConfig.MaxHealth))
+                .Add(new CurrentHealth(_levelConfig.MainCastleEntityConfig.MaxHealth))
                 .Add(new IsDead(false))
                 .Add(new TakeDamageRequest())
                 .Add(new TakeDamageEvent())

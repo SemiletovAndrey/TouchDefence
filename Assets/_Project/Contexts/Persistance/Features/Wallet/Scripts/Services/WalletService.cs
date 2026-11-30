@@ -62,7 +62,7 @@ namespace Persistance.Features.Wallet
 
         public void SpendCurrency(CurrencyTypes type, int amount)
         {
-            if (EnoughCurrency(type, amount))
+            if (!EnoughCurrency(type, amount))
                 throw new InvalidOperationException($"Not enough: {type.ToString()}");
 
             if (amount < 0)

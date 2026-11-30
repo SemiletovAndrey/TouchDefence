@@ -1,11 +1,9 @@
 ﻿using Gameplay.Features.DefenceBuilding;
 using Gameplay.Features.LifeCycle;
+using Gameplay.Features.PlayerActions;
 using Gameplay.Features.Stages;
-using Gameplay.Scripts;
 using Persistance.Features.EntityCore;
 using Persistance.Features.LevelProgression;
-using Persistance.Features.User.Features.JsonUser;
-using Template.Features.DataStorage;
 using Template.Features.GameStateMachine;
 using Template.Features.NewInputFeature;
 using Template.Scripts.Utils;
@@ -14,38 +12,43 @@ namespace Gameplay.Features.GameplayStates
 {
     public class GameplayStatesFactory : IGameplayStatesFactory
     {
-        private const float RestDuration = 10f;
-
         private readonly IStageProviderService _stageProviderService;
         private readonly IDefenseTargetService _defenseTargetService;
-        private readonly ILevelProgressionService _levelProgressionService;
-        private readonly ILevelSelectionService _levelSelectionService;
-        private readonly IDataProvider<PlayerData> _dataProvider;
+        private readonly ICurrentLevelService _currentLevel;
+        private readonly ILevelCompletionService _levelCompletionService;
         private readonly IGameStateMachine _gameStateMachine;
         private readonly IInputProviderManager _inputProviderManager;
+        private readonly IClickRouter _clickRouter;
+        private readonly ExplosionClickAction _explosionClickAction;
+        private readonly PlaceMineClickAction _placeMineClickAction;
 
         public GameplayStatesFactory(IStageProviderService stageProviderService,
             IDefenseTargetService defenseTargetService,
-            ILevelProgressionService levelProgressionService,
-            ILevelSelectionService levelSelectionService,
-            IDataProvider<PlayerData> dataProvider,
+            ICurrentLevelService currentLevel,
+            ILevelCompletionService levelCompletionService,
             IGameStateMachine gameStateMachine,
-            IInputProviderManager inputProviderManager)
+            IInputProviderManager inputProviderManager,
+            IClickRouter clickRouter,
+            ExplosionClickAction explosionClickAction,
+            PlaceMineClickAction placeMineClickAction)
         {
             _stageProviderService = stageProviderService;
             _defenseTargetService = defenseTargetService;
-            _levelProgressionService = levelProgressionService;
-            _levelSelectionService = levelSelectionService;
-            _dataProvider = dataProvider;
+            _currentLevel = currentLevel;
+            _levelCompletionService = levelCompletionService;
             _gameStateMachine = gameStateMachine;
             _inputProviderManager = inputProviderManager;
+            _clickRouter = clickRouter;
+            _explosionClickAction = explosionClickAction;
+            _placeMineClickAction = placeMineClickAction;
         }
 
         public RestState CreateRestState()
         {
-            return new RestState(RestDuration);
+            return new RestState(_currentLevel.Config.RestDuration, _clickRouter, _placeMineClickAction,
+                _explosionClickAction);
         }
-        
+
         public PreparationState CreatePreparationState()
         {
             return new PreparationState(_inputProviderManager);
@@ -53,13 +56,12 @@ namespace Gameplay.Features.GameplayStates
 
         public StageProcessState CreateStageProcessState()
         {
-            return new StageProcessState(_stageProviderService);
+            return new StageProcessState(_stageProviderService, _clickRouter, _explosionClickAction);
         }
 
         public WinState CreateWinState()
         {
-            return new WinState(_inputProviderManager, _levelProgressionService, _levelSelectionService, _dataProvider,
-                _gameStateMachine);
+            return new WinState(_inputProviderManager, _levelCompletionService, _gameStateMachine);
         }
 
         public DefeatState CreateDefeatState()
@@ -73,14 +75,14 @@ namespace Gameplay.Features.GameplayStates
 
             DefeatState defeatState = CreateDefeatState();
             WinState winState = CreateWinState();
-            
+
             ICompositeCondition coreLoopToDefeatStateCondition = new CompositeCondition()
                 .Add(new FuncCondition(() =>
                 {
                     Entity building = _defenseTargetService.Building;
                     return building != null && building.Get<IsDead>().Value;
                 }));
-            
+
             ICompositeCondition coreLoopToWinStateCondition = new CompositeCondition()
                 .Add(new FuncCondition(() => _stageProviderService.CurrentStageResult.Value == StageResults.Completed))
                 .Add(new FuncCondition(() => _stageProviderService.HasNextStage() == false));
@@ -90,7 +92,7 @@ namespace Gameplay.Features.GameplayStates
             gameplayCycle.AddState(coreLoopState);
             gameplayCycle.AddState(defeatState);
             gameplayCycle.AddState(winState);
-            
+
             gameplayCycle.AddTransition(coreLoopState, defeatState, coreLoopToDefeatStateCondition);
             gameplayCycle.AddTransition(coreLoopState, winState, coreLoopToWinStateCondition);
 
@@ -109,7 +111,7 @@ namespace Gameplay.Features.GameplayStates
             ICompositeCondition stageToRestCondition = new CompositeCondition()
                 .Add(new FuncCondition(() => _stageProviderService.CurrentStageResult.Value == StageResults.Completed))
                 .Add(new FuncCondition(() => _stageProviderService.HasNextStage()));
-            
+
             ICompositeCondition restToStageCondition = new CompositeCondition()
                 .Add(new FuncCondition(() => restState.IsOver))
                 .Add(new FuncCondition(() => _stageProviderService.HasNextStage()));

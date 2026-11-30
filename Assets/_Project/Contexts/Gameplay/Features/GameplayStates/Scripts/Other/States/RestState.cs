@@ -1,4 +1,5 @@
-﻿using Gameplay.Features.StateMachine;
+﻿using Gameplay.Features.PlayerActions;
+using Gameplay.Features.StateMachine;
 
 namespace Gameplay.Features.GameplayStates
 {
@@ -6,10 +7,17 @@ namespace Gameplay.Features.GameplayStates
     {
         private readonly float _duration;
         private float _time;
+        
+        private readonly IClickRouter _clickRouter;
+        private readonly PlaceMineClickAction _placeMineClickAction;
+        private readonly ExplosionClickAction _explosionClickAction;
 
-        public RestState(float duration)
+        public RestState(float duration, IClickRouter clickRouter, PlaceMineClickAction placeMineClickAction, ExplosionClickAction explosionClickAction)
         {
             _duration = duration;
+            _clickRouter = clickRouter;
+            _placeMineClickAction = placeMineClickAction;
+            _explosionClickAction = explosionClickAction;
         }
 
         public bool IsOver => _time >= _duration;
@@ -19,7 +27,7 @@ namespace Gameplay.Features.GameplayStates
             base.Enter();
 
             _time = 0f;
-            // TODO: переключить ввод на установку мин
+            _clickRouter.SetAction(_placeMineClickAction);
         }
 
         public void Update(float deltaTime)
@@ -31,7 +39,7 @@ namespace Gameplay.Features.GameplayStates
         {
             base.Exit();
 
-            // TODO: вернуть ввод на взрывы
+            _clickRouter.SetAction(_explosionClickAction);
         }
     }
 }

@@ -641,6 +641,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Ground
       objectReference: {fileID: 0}
+    - target: {fileID: 5300275673415184563, guid: 6252cb5c983794142ae22f16fcdd7e8f, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 5546741530612505978, guid: 6252cb5c983794142ae22f16fcdd7e8f, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
