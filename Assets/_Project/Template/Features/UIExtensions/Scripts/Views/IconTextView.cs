@@ -18,5 +18,10 @@ namespace Template.Features.UIExtensions
         {
             _image.sprite = sprite;
         }
+        
+        public void SetVisibleIcon(bool visible)
+        {
+            _image.gameObject.SetActive(visible);
+        }
     }
 }

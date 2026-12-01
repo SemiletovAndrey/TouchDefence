@@ -19,6 +19,7 @@ namespace Gameplay.Features.GameplayStates
         private readonly IGameStateMachine _gameStateMachine;
         private readonly IInputProviderManager _inputProviderManager;
         private readonly IClickRouter _clickRouter;
+        private readonly IEntityWorld _entityWorld;
         private readonly ExplosionClickAction _explosionClickAction;
         private readonly PlaceMineClickAction _placeMineClickAction;
 
@@ -30,7 +31,7 @@ namespace Gameplay.Features.GameplayStates
             IInputProviderManager inputProviderManager,
             IClickRouter clickRouter,
             ExplosionClickAction explosionClickAction,
-            PlaceMineClickAction placeMineClickAction)
+            PlaceMineClickAction placeMineClickAction, IEntityWorld entityWorld)
         {
             _stageProviderService = stageProviderService;
             _defenseTargetService = defenseTargetService;
@@ -41,12 +42,12 @@ namespace Gameplay.Features.GameplayStates
             _clickRouter = clickRouter;
             _explosionClickAction = explosionClickAction;
             _placeMineClickAction = placeMineClickAction;
+            _entityWorld = entityWorld;
         }
 
         public RestState CreateRestState()
         {
-            return new RestState(_currentLevel.Config.RestDuration, _clickRouter, _placeMineClickAction,
-                _explosionClickAction);
+            return new RestState(_currentLevel.Config.RestDuration, _clickRouter, _placeMineClickAction);
         }
 
         public PreparationState CreatePreparationState()
@@ -61,7 +62,7 @@ namespace Gameplay.Features.GameplayStates
 
         public WinState CreateWinState()
         {
-            return new WinState(_inputProviderManager, _levelCompletionService, _gameStateMachine);
+            return new WinState(_inputProviderManager, _levelCompletionService, _gameStateMachine, _entityWorld);
         }
 
         public DefeatState CreateDefeatState()

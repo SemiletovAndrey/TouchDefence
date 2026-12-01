@@ -8,6 +8,6 @@ namespace Persistance.Features.User.Features.JsonUser
     {
         public Dictionary<CurrencyTypes, int> WalletData;
         public List<int> CompletedLevels;
-
+        public int AmountWins;
     }
 }

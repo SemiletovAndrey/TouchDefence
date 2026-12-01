@@ -34,13 +34,11 @@ namespace Contexts.Gameplay.Scripts
         {
             _inputProviderManager.EnableProvider<DefenseInputProvider>();
             
-            _entityFactory.Create(EntityType.MainCastle, Vector3.zero);
-            
             _enemy1 = _entityFactory.Create(EntityType.Bomber, Vector3.zero + Vector3.forward * 15);
             _enemy2 = _entityFactory.Create(EntityType.Bomber, Vector3.zero + Vector3.forward * -15);
 
-            _brainsFactory.Create(_enemy1, EntityType.Bomber);
-            _brainsFactory.Create(_enemy2, EntityType.Bomber);
+            //_brainsFactory.Create(_enemy1, EntityType.Bomber);
+            //_brainsFactory.Create(_enemy2, EntityType.Bomber);
             
             _clickRouter.SetAction(_clickAction);
         }

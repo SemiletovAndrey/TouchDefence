@@ -20,7 +20,8 @@ namespace Persistance.Features.User.Features.JsonUser
             return new PlayerData()
             {
                 WalletData = InitWalletData(),
-                CompletedLevels = new List<int>()
+                CompletedLevels = new List<int>(),
+                AmountWins = 0
             };
         }
 

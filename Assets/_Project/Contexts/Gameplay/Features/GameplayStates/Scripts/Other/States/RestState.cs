@@ -10,14 +10,12 @@ namespace Gameplay.Features.GameplayStates
         
         private readonly IClickRouter _clickRouter;
         private readonly PlaceMineClickAction _placeMineClickAction;
-        private readonly ExplosionClickAction _explosionClickAction;
 
-        public RestState(float duration, IClickRouter clickRouter, PlaceMineClickAction placeMineClickAction, ExplosionClickAction explosionClickAction)
+        public RestState(float duration, IClickRouter clickRouter, PlaceMineClickAction placeMineClickAction)
         {
             _duration = duration;
             _clickRouter = clickRouter;
             _placeMineClickAction = placeMineClickAction;
-            _explosionClickAction = explosionClickAction;
         }
 
         public bool IsOver => _time >= _duration;
@@ -39,7 +37,7 @@ namespace Gameplay.Features.GameplayStates
         {
             base.Exit();
 
-            _clickRouter.SetAction(_explosionClickAction);
+            _clickRouter.ClearAction(_placeMineClickAction);
         }
     }
 }

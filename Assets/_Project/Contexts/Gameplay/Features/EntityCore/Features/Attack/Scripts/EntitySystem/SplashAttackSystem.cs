@@ -52,7 +52,6 @@ namespace Gameplay.Features.EntityCore.Features.Attack
 
         private void OnAttackDelayEnd()
         {
-            Debug.Log("Splash attack system");
             _hitColliders.Count = Physics.OverlapSphereNonAlloc(
                 _center.position,
                 _radius.Value,

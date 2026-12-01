@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using Template.Features.Config.Local;
-using UnityEngine;
 
 namespace Persistance.Features.Wallet
 {

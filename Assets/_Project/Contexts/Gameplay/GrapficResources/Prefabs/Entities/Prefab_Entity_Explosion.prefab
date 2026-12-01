@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 9125217079159442957}
   - component: {fileID: 8968294989231551801}
   - component: {fileID: 2508444509035780827}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Prefab_Entity_Explosion
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -157,7 +157,7 @@ GameObject:
   - component: {fileID: 9004897005286390528}
   - component: {fileID: 5752559283069987760}
   - component: {fileID: 5361086270761885496}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Body
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -245,7 +245,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2264341987758547195}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: ViewContainer
   m_TagString: Untagged
   m_Icon: {fileID: 0}

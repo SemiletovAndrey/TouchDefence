@@ -35,7 +35,6 @@ namespace Gameplay.Features.ApplyDamage
 
         private void OnDamageRequest(float damage)
         {
-            Debug.Log($"Damage request");
             if (damage < 0)
                 throw new ArgumentOutOfRangeException(nameof(damage));
             
@@ -44,7 +43,6 @@ namespace Gameplay.Features.ApplyDamage
             
             _health.Value = MathF.Max(_health.Value - damage, 0);
             _damageEvent.Invoke(damage);
-            Debug.Log($"CurrentHealth {_health.Value} health");
         }
     }
 }

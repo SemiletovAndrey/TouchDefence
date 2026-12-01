@@ -33,6 +33,12 @@ namespace Gameplay.Features.PlayerActions
             _clickAction = clickAction;
         }
         
+        public void ClearAction(IClickAction clickAction)
+        {
+            if (_clickAction == clickAction)
+                _clickAction = null;
+        }
+        
         private void OnClickSignal(ClickSignal signal)
         {
             if(_clickAction == null) 

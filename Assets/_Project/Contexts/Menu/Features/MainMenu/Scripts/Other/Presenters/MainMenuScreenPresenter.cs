@@ -1,6 +1,7 @@
 ﻿using Cysharp.Threading.Tasks;
 using Menu.Features.MainMenu.Scripts;
 using Persistance.Features.LevelProgression;
+using Persistance.Features.PlayerStats;
 using Persistance.Features.Wallet;
 using Template.Features.Popups;
 using Template.Features.Presenters;
@@ -20,6 +21,7 @@ namespace Menu.Features.MainMenu
 
         private MainMenuScreenPayload _payload;
         private WalletPresenter _presenter;
+        private PlayerStatsPresenter _playerStatsPresenter;
 
         public MainMenuScreenPresenter(IMainMenuSystem menuSystem, IMainMenuView view, IPopupSystem popupSystem,
             IPresenterFactory presenterFactory, IScreenNavigator screenNavigator, ILevelProgressionService levelProgressionService)
@@ -35,6 +37,7 @@ namespace Menu.Features.MainMenu
         public void Init()
         {
             _presenter = _presenterFactory.Create<WalletPresenter, IWalletView>(_view.WalletView);
+            _playerStatsPresenter = _presenterFactory.Create<PlayerStatsPresenter, IPlayerStatsView>(_view.PlayerStatsView);
             
             _view.PlayClicked += OnPlayClicked;
             _view.OpenPopupClicked += OnOpenPopupClicked;

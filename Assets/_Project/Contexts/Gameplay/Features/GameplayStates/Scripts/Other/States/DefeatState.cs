@@ -20,8 +20,6 @@ namespace Gameplay.Features.GameplayStates
         {
             base.Enter();
             
-            Debug.Log($"LOOSE");
-
             ResetToMenu().Forget();
         }
 

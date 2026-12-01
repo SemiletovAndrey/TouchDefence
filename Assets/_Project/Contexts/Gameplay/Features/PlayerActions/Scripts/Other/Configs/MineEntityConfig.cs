@@ -21,5 +21,8 @@ namespace Gameplay.Features.PlayerActions
         public float AttackDelayTime { get; private set; } = 0.1f;
 
         [field: SerializeField] public float AttackProcessTime { get; private set; } = 0.5f;
+        
+        [field: Header("Placement")]
+        [field: SerializeField] public float PlacementRadius { get; private set; } = 1f;
     }
 }
