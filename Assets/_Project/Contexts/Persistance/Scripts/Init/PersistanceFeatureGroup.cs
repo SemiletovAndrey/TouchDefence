@@ -1,4 +1,5 @@
-﻿using Persistance.Features.LevelProgression;
+﻿using Game.GameCore.Features.VFX;
+using Persistance.Features.LevelProgression;
 using Persistance.Features.PlayerStats;
 using Persistence.Features.AuthProvider;
 using Persistance.Features.User.Features.JsonUser;
@@ -18,6 +19,7 @@ namespace _Archero.Contexts.Persistance.Scripts.Init
             AddFeature<JsonUserFeature>();
             AddFeature<LevelProgressionFeature>();
             AddFeature<PlayerStatFeature>();
+            AddFeature<VFXFeature>();
         }
     }
 }

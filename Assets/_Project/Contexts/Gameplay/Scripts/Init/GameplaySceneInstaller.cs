@@ -10,6 +10,7 @@ using Persistance.Features.EntityCore;
 using Persistance.Features.GameLoopFeature;
 using Template.Features.ClassFactory;
 using Template.Features.GameFlow.Scripts;
+using Template.Features.Popups;
 using Template.Features.ProjectInit;
 using UnityEngine;
 
@@ -45,6 +46,7 @@ namespace Gameplay.Scripts
             AddFeature<DefenceBuildingFeature>();
             AddFeature<PlayerInputFeature>();
             AddFeature<PlayerActionsFeature>();
+            AddFeature<PopupsFeature>();
         }
     }
 }

@@ -1,0 +1,25 @@
+using Cysharp.Threading.Tasks;
+using Template.Features.ProjectInit;
+
+namespace Game.GameCore.Features.VFX
+{
+    public class VFXFeature : BaseFeature
+    {
+        protected override void InstallBindings()
+        {
+            BindAsSingle<IVFXService, VFXService>();
+            BindAsSingle<IVFXSystem, VFXSystem>();
+        }
+
+        protected override UniTask InitServices()
+        {
+            Container.Resolve<IVFXService>().Init();
+            return UniTask.CompletedTask;
+        }
+
+        protected override async UniTask InitSystems()
+        {
+            await Container.Resolve<IVFXSystem>().InitAsync();
+        }
+    }
+}
