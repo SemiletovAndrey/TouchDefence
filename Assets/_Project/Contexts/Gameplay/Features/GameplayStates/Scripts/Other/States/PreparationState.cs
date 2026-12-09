@@ -2,6 +2,7 @@
 using Gameplay.Features.PlayerInput;
 using Gameplay.Features.StateMachine;
 using Template.Features.NewInputFeature;
+using UnityEngine;
 
 namespace Gameplay.Features.GameplayStates
 {
@@ -21,6 +22,8 @@ namespace Gameplay.Features.GameplayStates
         public async override void Enter()
         {
             base.Enter();
+            
+            Debug.Log("ENTER PreparationState");
             
             _inputProviderManager.EnableProvider<DefenseInputProvider>();
 

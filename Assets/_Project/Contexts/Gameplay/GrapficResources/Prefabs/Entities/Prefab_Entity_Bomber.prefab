@@ -31,6 +31,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 8468486764464170444}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &8187565857827158061
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1570711830061408590}
+  m_Layer: 7
+  m_Name: VFXContainerRadius
+  m_TagString: Untagged
+  m_Icon: {fileID: 7866945982896999795, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1570711830061408590
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8187565857827158061}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.2, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8468486764464170444}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &6538444597967684293
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -103,6 +134,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7092166590737220422, guid: 2fd6d6c14fb243743a0b5a4e363a7592, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8250650283518017631}
+    - targetCorrespondingSourceObject: {fileID: 7092166590737220422, guid: 2fd6d6c14fb243743a0b5a4e363a7592, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5657769411115220360}
   m_SourcePrefab: {fileID: 100100000, guid: 2fd6d6c14fb243743a0b5a4e363a7592, type: 3}
 --- !u!4 &3718433858339134265 stripped
 Transform:
@@ -168,6 +202,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Gameplay.Features.EntityCore.Features.Attack.SplashAttackVFXView
   _vfxType: 1
   _effectSpwanPoint: {fileID: 9160023070551065719}
+--- !u!114 &5657769411115220360
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4094149503100551555}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 304449644dd44070b6cfe45ca9561f87, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Gameplay.Features.EntityCore.Features.Attack.SplashAttackRadiusVFXView
+  _vfxType: 2
+  _center: {fileID: 1570711830061408590}
+  _baseDiameter: 1
+  _drawGizmos: 1
+  _previewRadius: 1
 --- !u!95 &7312345168079421763 stripped
 Animator:
   m_CorrespondingSourceObject: {fileID: 4595804157734323078, guid: 2fd6d6c14fb243743a0b5a4e363a7592, type: 3}
@@ -223,7 +274,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4838010239395573067, guid: 3181d85784d49ed4ca1ef04b0ccd3f47, type: 3}
       propertyPath: _views.Array.size
-      value: 4
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 4838010239395573067, guid: 3181d85784d49ed4ca1ef04b0ccd3f47, type: 3}
       propertyPath: _exposed.Array.size
@@ -245,6 +296,10 @@ PrefabInstance:
       propertyPath: '_views.Array.data[3]'
       value: 
       objectReference: {fileID: 8250650283518017631}
+    - target: {fileID: 4838010239395573067, guid: 3181d85784d49ed4ca1ef04b0ccd3f47, type: 3}
+      propertyPath: '_views.Array.data[4]'
+      value: 
+      objectReference: {fileID: 5657769411115220360}
     - target: {fileID: 4838010239395573067, guid: 3181d85784d49ed4ca1ef04b0ccd3f47, type: 3}
       propertyPath: '_exposed.Array.data[0]'
       value: 
@@ -287,6 +342,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 732499720321221276, guid: 3181d85784d49ed4ca1ef04b0ccd3f47, type: 3}
       insertIndex: -1
       addedObject: {fileID: 9160023070551065719}
+    - targetCorrespondingSourceObject: {fileID: 732499720321221276, guid: 3181d85784d49ed4ca1ef04b0ccd3f47, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1570711830061408590}
     - targetCorrespondingSourceObject: {fileID: 7216010066672326998, guid: 3181d85784d49ed4ca1ef04b0ccd3f47, type: 3}
       insertIndex: -1
       addedObject: {fileID: 3718433858339134265}

@@ -53,6 +53,7 @@ namespace Gameplay.Features.EntityCore.Features.Scripts.Other.Recipes
                 .Add(new AttackDelayTime(_mineEntityConfig.AttackDelayTime))
                 .Add(new StartAttackRequest())
                 .Add(new StartAttackEvent())
+                .Add(new AttackCancelEvent())
                 .Add(new EndAttackEvent())
                 .Add(new AttackDelayEndEvent())
                 .Add(new CurrentTarget())

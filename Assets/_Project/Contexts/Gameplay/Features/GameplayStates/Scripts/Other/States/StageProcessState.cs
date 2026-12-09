@@ -1,6 +1,7 @@
 ﻿using Gameplay.Features.PlayerActions;
 using Gameplay.Features.Stages;
 using Gameplay.Features.StateMachine;
+using UnityEngine;
 
 namespace Gameplay.Features.GameplayStates
 {
@@ -20,6 +21,8 @@ namespace Gameplay.Features.GameplayStates
         public override void Enter()
         {
             base.Enter();
+            
+            Debug.Log($"ENTER StageProcessState");
             
             _stageProviderService.SwitchToNextStage();
             _stageProviderService.StartCurrent();

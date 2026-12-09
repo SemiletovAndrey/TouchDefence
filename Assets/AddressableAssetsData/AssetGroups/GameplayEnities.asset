@@ -31,7 +31,7 @@ MonoBehaviour:
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: c6337a05ffd45794193bc3e6f01c1f6a
-    m_Address: Prefab_Entity_Castle
+    m_Address: Prefab_Entity_MainBuilding
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

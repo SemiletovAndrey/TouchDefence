@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b24dce51a8445b897d29058924e21d0, type: 3}
   m_Name: Config_ExplosionEntity
   m_EditorClassIdentifier: Assembly-CSharp::Gameplay.Features.PlayerActions.ExplosionEntityConfig
-  <Radius>k__BackingField: 5
+  <Radius>k__BackingField: 3
   <Damage>k__BackingField: 50
-  <AttackDelayTime>k__BackingField: 0
-  <AttackProcessTime>k__BackingField: 0.5
+  <AttackDelayTime>k__BackingField: 0.1
+  <AttackProcessTime>k__BackingField: 1

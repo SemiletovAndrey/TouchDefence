@@ -15,8 +15,28 @@ MonoBehaviour:
   m_GroupName: VFX
   m_GUID: acb679c519a060a44b2e56185c81f0ea
   m_SerializeEntries:
+  - m_GUID: 89fdb9fee1f1fe94cb02018221255e50
+    m_Address: Prefab_VFX_GasExplosionFire
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9eb3b1a11c610cd418079f132e291197
+    m_Address: Prefab_VFX_NukeConeExplosionFire
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9f03f372adf02874cb666857a9f97abd
+    m_Address: Prefab_VFX_NukeVerticalExplosionFire
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: a801d5bc64b7dc44e964c45bd6709a7e
     m_Address: Prefab_VFX_GasExplosionGreen
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fe954fe78988dd34d97f7c9b0341112a
+    m_Address: Prefab_VFX_NovaFireGreen
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

@@ -12,8 +12,6 @@ namespace Gameplay.Features.Hud
         private ILoadingSystem _loadingSystem;
         private IScreenNavigator _screenNavigator;
         
-        [SerializeField] private UIButton _button;
-
         [Inject]
         private void Construct(ILoadingSystem loadingSystem, IScreenNavigator screenNavigator)
         {
@@ -23,7 +21,6 @@ namespace Gameplay.Features.Hud
 
         public override UniTask Activate(HudScreenPayload data)
         {
-            _button.AssignAction(OpenTestScren);
             return UniTask.CompletedTask;
         }
 
@@ -31,11 +28,6 @@ namespace Gameplay.Features.Hud
         {
             _loadingSystem.Hide().Forget();
             return base.Open(payload);
-        }
-
-        private void OpenTestScren()
-        {
-            
         }
     }
 }

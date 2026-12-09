@@ -21,3 +21,35 @@ MonoBehaviour:
       m_SubObjectGUID: 
       m_EditorAssetChanged: 0
     <WarmUp>k__BackingField: 0
+  - <VFXType>k__BackingField: 2
+    <Reference>k__BackingField:
+      m_AssetGUID: fe954fe78988dd34d97f7c9b0341112a
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    <WarmUp>k__BackingField: 0
+  - <VFXType>k__BackingField: 3
+    <Reference>k__BackingField:
+      m_AssetGUID: 89fdb9fee1f1fe94cb02018221255e50
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    <WarmUp>k__BackingField: 0
+  - <VFXType>k__BackingField: 4
+    <Reference>k__BackingField:
+      m_AssetGUID: 9f03f372adf02874cb666857a9f97abd
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    <WarmUp>k__BackingField: 0
+  - <VFXType>k__BackingField: 5
+    <Reference>k__BackingField:
+      m_AssetGUID: 9eb3b1a11c610cd418079f132e291197
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    <WarmUp>k__BackingField: 0

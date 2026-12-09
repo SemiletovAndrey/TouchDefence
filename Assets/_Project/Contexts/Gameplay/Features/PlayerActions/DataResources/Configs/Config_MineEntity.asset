@@ -12,8 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b98df32dec64cdeaa37fe16e37f2a91, type: 3}
   m_Name: Config_MineEntity
   m_EditorClassIdentifier: Assembly-CSharp::Gameplay.Features.PlayerActions.MineEntityConfig
-  <Cost>k__BackingField: 50
-  <SplashRadius>k__BackingField: 5
+  <Cost>k__BackingField: 0
+  <SplashRadius>k__BackingField: 3
   <SplashDamage>k__BackingField: 50
   <AttackDelayTime>k__BackingField: 0.1
   <AttackProcessTime>k__BackingField: 0.5
+  <PlacementRadius>k__BackingField: 1

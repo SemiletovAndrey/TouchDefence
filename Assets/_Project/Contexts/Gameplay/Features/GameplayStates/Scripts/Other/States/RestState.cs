@@ -1,5 +1,6 @@
 ﻿using Gameplay.Features.PlayerActions;
 using Gameplay.Features.StateMachine;
+using UnityEngine;
 
 namespace Gameplay.Features.GameplayStates
 {
@@ -23,6 +24,8 @@ namespace Gameplay.Features.GameplayStates
         public override void Enter()
         {
             base.Enter();
+            
+            Debug.Log($"ENTER Rest STAGE");
 
             _time = 0f;
             _clickRouter.SetAction(_placeMineClickAction);
