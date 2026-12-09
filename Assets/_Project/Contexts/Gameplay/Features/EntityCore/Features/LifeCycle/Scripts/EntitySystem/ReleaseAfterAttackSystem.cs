@@ -2,6 +2,7 @@
 using Contexts.Scripts.Utilities.Reactive;
 using Gameplay.Features.EntityCore.Features.Attack;
 using Persistance.Features.EntityCore;
+using UnityEngine;
 
 namespace Gameplay.Features.LifeCycle
 {

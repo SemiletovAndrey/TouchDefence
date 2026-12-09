@@ -12,4 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 64a3a163c41a408c92aa5b2edfbb545e, type: 3}
   m_Name: Config_MainCastleEntity
   m_EditorClassIdentifier: Assembly-CSharp::Gameplay.Features.DefenceBuilding.MainCastleEntityConfig
-  <MaxHealth>k__BackingField: 100
+  <MaxHealth>k__BackingField: 1000

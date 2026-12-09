@@ -78,7 +78,7 @@ namespace Gameplay.Features.EntityCore.Features.Scripts.Other.Recipes
                 .AddSystem(new EndAttackSystem())
                 .AddSystem(new AttackDelayEndTriggerSystem())
                 .AddSystem(new SplashAttackSystem(_colliderRegistryService))
-                .AddSystem(new SelfDestructAfterAttackSystem());
+                .AddSystem(new ReleaseAfterAttackSystem());
 
             IsDead isDead = entity.Get<IsDead>();
             IsMoving isMoving = entity.Get<IsMoving>();

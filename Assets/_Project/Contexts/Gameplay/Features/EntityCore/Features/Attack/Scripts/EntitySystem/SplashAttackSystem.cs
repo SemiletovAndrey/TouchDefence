@@ -76,6 +76,7 @@ namespace Gameplay.Features.EntityCore.Features.Attack
 
                 if (target.Has<TakeDamageRequest>())
                 {
+                    Debug.Log($"{target} has {_hitEntities.Count} entities");
                     target.Get<TakeDamageRequest>().Invoke(_damage.Value);
                 }
             }

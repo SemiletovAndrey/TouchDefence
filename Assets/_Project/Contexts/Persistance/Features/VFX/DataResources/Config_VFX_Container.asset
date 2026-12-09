@@ -12,4 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a2cc08b6cdf34e56bedade6f702dd984, type: 3}
   m_Name: Config_VFX_Container
   m_EditorClassIdentifier: Assembly-CSharp::Game.GameCore.Features.VFX.VFXConfigContainer
-  _vFXContainer: []
+  _vFXContainer:
+  - <VFXType>k__BackingField: 1
+    <Reference>k__BackingField:
+      m_AssetGUID: a801d5bc64b7dc44e964c45bd6709a7e
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    <WarmUp>k__BackingField: 0
