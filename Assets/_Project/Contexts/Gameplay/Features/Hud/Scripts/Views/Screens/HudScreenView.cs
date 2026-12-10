@@ -1,23 +1,15 @@
 ﻿using Cysharp.Threading.Tasks;
+using Persistance.Features.Wallet;
 using Template.Features.ScreenNavigator;
-using Template.Features.UIExtensions;
-using Template.Features.UILoader;
 using UnityEngine;
-using Zenject;
 
 namespace Gameplay.Features.Hud
 {
     public class HudScreenView : AnimatedActivatableScreen<HudScreenPayload>, IHudView
     {
-        private ILoadingSystem _loadingSystem;
-        private IScreenNavigator _screenNavigator;
+        [SerializeField] private WalletView _walletView;
         
-        [Inject]
-        private void Construct(ILoadingSystem loadingSystem, IScreenNavigator screenNavigator)
-        {
-            _loadingSystem = loadingSystem;
-            _screenNavigator = screenNavigator;
-        }
+        public IWalletView WalletView => _walletView;
 
         public override UniTask Activate(HudScreenPayload data)
         {
@@ -26,7 +18,6 @@ namespace Gameplay.Features.Hud
 
         public override UniTask Open(NavigationItemOpenPayload payload)
         {
-            _loadingSystem.Hide().Forget();
             return base.Open(payload);
         }
     }

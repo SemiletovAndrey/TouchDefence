@@ -12,6 +12,7 @@ namespace Gameplay.Features.Enemy
 
         [field: Header("Health")]
         [field: SerializeField] public float MaxHealth { get; private set; } = 1f;
+        [field: SerializeField] public float DeathProcessTime { get; private set; } = 1f;
 
         [field: Header("Explosion")]
         [field: SerializeField] public float ExplodeDistance { get; private set; } = 2f;

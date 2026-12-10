@@ -9,6 +9,7 @@ using Persistance.Features.GameLoopFeature;
 using Template.Features.GameStateMachine;
 using Template.Features.NewInputFeature;
 using Template.Features.ScreenNavigator;
+using Template.Features.UILoader;
 using UnityEngine;
 
 namespace Gameplay.Scripts
@@ -21,9 +22,10 @@ namespace Gameplay.Scripts
         private readonly IInputProviderManager _inputProviderManager;
         private readonly TestGameplay _testGameplay;
         private readonly IEntityFactory _entityFactory;
+        private readonly ILoadingSystem _loadingSystem;
 
         public GameplaySceneEntryPoint(IScreenNavigator screenNavigator, GameplayLoopService gameplayLoopService,
-            IGameplayStatesContext gameplayStatesContext, IInputProviderManager inputProviderManager, TestGameplay testGameplay, IEntityFactory entityFactory)
+            IGameplayStatesContext gameplayStatesContext, IInputProviderManager inputProviderManager, TestGameplay testGameplay, IEntityFactory entityFactory, ILoadingSystem loadingSystem)
         {
             _screenNavigator = screenNavigator;
             _gameplayLoopService = gameplayLoopService;
@@ -31,20 +33,21 @@ namespace Gameplay.Scripts
             _inputProviderManager = inputProviderManager;
             _testGameplay = testGameplay;
             _entityFactory = entityFactory;
+            _loadingSystem = loadingSystem;
         }
 
-        public UniTask Enter(CancellationToken lifetime)
+        public async UniTask Enter(CancellationToken lifetime)
         {
             HandleInputProvider();
             
             _entityFactory.Create(EntityType.MainCastle, Vector3.zero);
 
-            _screenNavigator.NavigateTo<HudItem, HudScreenPayload>(new());
+            await _screenNavigator.NavigateTo<HudItem, HudScreenPayload>(new());
             _gameplayLoopService.Run();
             _gameplayStatesContext.Run();
-            //_testGameplay.Run();
 
-            return UniTask.CompletedTask;
+            _loadingSystem.Hide().Forget();
+            //_testGameplay.Run();
         }
 
         private void HandleInputProvider()

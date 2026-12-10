@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6697420054183998538}
   - component: {fileID: 55254129881724643}
+  - component: {fileID: 2036956583511640882}
   m_Layer: 5
   m_Name: Prefab_WalletView
   m_TagString: Untagged
@@ -62,3 +63,18 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!114 &2036956583511640882
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 981938074137753972}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bd80bfbbf2a9455688ce1997e0cba05b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Persistance.Features.Wallet.WalletView
+  _currencyIconTextViews:
+  - {fileID: 0}
+  - {fileID: 0}

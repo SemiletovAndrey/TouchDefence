@@ -31,6 +31,7 @@ namespace Gameplay.Features.EntityCore.Features.Scripts.Other.Recipes
         {
             _bomberEntityConfig = _entityConfigService.Get<BomberEntityConfig>(Type);
             
+            //Move
             entity
                 .Add(new MoveDirection())
                 .Add(new MoveSpeed(_bomberEntityConfig.MoveSpeed))
@@ -42,18 +43,23 @@ namespace Gameplay.Features.EntityCore.Features.Scripts.Other.Recipes
                 .AddSystem(new BodyContactsDetectingSystem())
                 .AddSystem(new BodyContactsEntitiesFilterSystem(_colliderRegistryService));
 
+            //Life
             entity
                 .Add(new MaxHealth(_bomberEntityConfig.MaxHealth))
                 .Add(new CurrentHealth(_bomberEntityConfig.MaxHealth))
                 .Add(new IsDead(false))
                 .Add(new TakeDamageRequest())
                 .Add(new TakeDamageEvent())
+                .Add(new InDeathProcess())
+                .Add(new DeathProcessInitialTime(_bomberEntityConfig.DeathProcessTime))
+                .Add(new DeathProcessCurrentTime())
                 .Add(new ContactDetectingMask(Layers.MainBuildingMask))
                 .Add(new ContactCollidersBuffer(64))
                 .Add(new ContactEntitiesBuffer(64))
                 .Add(new Team(TeamsType.Enemies))
                 .AddSystem(new ApplyDamageSystem())
                 .AddSystem(new DeathSystem())
+                .AddSystem(new DeathProcessTimerSystem())
                 .AddSystem(new DisableCollidersOnDeathSystem())
                 .AddSystem(new SelfReleaseSystem());
             
@@ -84,6 +90,7 @@ namespace Gameplay.Features.EntityCore.Features.Scripts.Other.Recipes
             IsMoving isMoving = entity.Get<IsMoving>();
             CurrentHealth currentHealth = entity.Get<CurrentHealth>();
             InAttackProcess inAttackProcess = entity.Get<InAttackProcess>();
+            InDeathProcess inDeathProcess = entity.Get<InDeathProcess>();
 
             CanMove canMove = new CanMove();
             canMove.Add(new FuncCondition(() => !isDead.Value));
@@ -95,7 +102,8 @@ namespace Gameplay.Features.EntityCore.Features.Scripts.Other.Recipes
             mustDie.Add(new FuncCondition(() => currentHealth.Value <= 0));
 
             MustSelfRelease mustSelfRelease = new MustSelfRelease();
-            mustSelfRelease.Add(new FuncCondition(() => isDead.Value));
+            mustSelfRelease.Add(new FuncCondition(() => isDead.Value))
+                .Add(new FuncCondition(() => inDeathProcess.Value == false));
 
             CanApplyDamage canApplyDamage = new CanApplyDamage();
             canApplyDamage.Add(new FuncCondition(() => !isDead.Value));
@@ -105,6 +113,7 @@ namespace Gameplay.Features.EntityCore.Features.Scripts.Other.Recipes
 
             MustSelfReleaseTriggers mustSelfReleaseTriggers = new MustSelfReleaseTriggers();
             mustSelfReleaseTriggers.On(isDead);
+            mustSelfReleaseTriggers.On(inDeathProcess);
             
             CanStartAttack canStartAttack = new CanStartAttack();
             canStartAttack.Add(new FuncCondition(() => !isDead.Value));

@@ -1538,6 +1538,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Prefab_WalletView
       objectReference: {fileID: 0}
+    - target: {fileID: 2036956583511640882, guid: 6b1627973bd8318419b31bba980cfff0, type: 3}
+      propertyPath: '_currencyIconTextViews.Array.data[0]'
+      value: 
+      objectReference: {fileID: 3090066445052750622}
+    - target: {fileID: 2036956583511640882, guid: 6b1627973bd8318419b31bba980cfff0, type: 3}
+      propertyPath: '_currencyIconTextViews.Array.data[1]'
+      value: 
+      objectReference: {fileID: 3490694599426818099}
     - target: {fileID: 6697420054183998538, guid: 6b1627973bd8318419b31bba980cfff0, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -1627,33 +1635,21 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6697420054183998538, guid: 6b1627973bd8318419b31bba980cfff0, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2381210612140187659}
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 981938074137753972, guid: 6b1627973bd8318419b31bba980cfff0, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 5386869838996649489}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 6b1627973bd8318419b31bba980cfff0, type: 3}
 --- !u!224 &753434456723097961 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 6697420054183998538, guid: 6b1627973bd8318419b31bba980cfff0, type: 3}
   m_PrefabInstance: {fileID: 6234873781063777571}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &6567994085210752087 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 981938074137753972, guid: 6b1627973bd8318419b31bba980cfff0, type: 3}
+--- !u!114 &5386869838996649489 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2036956583511640882, guid: 6b1627973bd8318419b31bba980cfff0, type: 3}
   m_PrefabInstance: {fileID: 6234873781063777571}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &5386869838996649489
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6567994085210752087}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bd80bfbbf2a9455688ce1997e0cba05b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Persistance.Features.Wallet.WalletView
-  _currencyIconTextViews:
-  - {fileID: 3090066445052750622}
-  - {fileID: 3490694599426818099}

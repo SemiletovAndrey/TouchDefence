@@ -1,6 +1,6 @@
 {
   "WalletData": {
-    "Gold": 760,
+    "Gold": 860,
     "Diamond": 10,
     "None": 0
   },
@@ -9,5 +9,5 @@
     1,
     3
   ],
-  "AmountWins": 13
+  "AmountWins": 14
 }
