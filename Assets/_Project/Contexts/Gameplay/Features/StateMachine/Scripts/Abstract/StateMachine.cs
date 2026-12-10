@@ -1,25 +1,29 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using Contexts.Scripts.Utilities.Reactive;
 using Template.Scripts.Utils;
 
 namespace Gameplay.Features.StateMachine
 {
-    public abstract class StateMachine<TState> : State, IUpdatableState, IDisposable where TState : class, IState
+    public abstract class StateMachine<TState> : State, IUpdatableState, IActiveLeafProvider, IDisposable where TState : class, IState
     {
         private List<StateNode<TState>> _states = new();
 
         private StateNode<TState> _currentState;
+        private readonly ReactiveVariable<IState> _activeLeaf = new ReactiveVariable<IState>();
 
         private bool _isRunning;
         
         private List<IDisposable> _disposables;
+        private IDisposable _childLeafDisposable;
 
         protected StateMachine(List<IDisposable> disposables)
         {
             _disposables = new List<IDisposable>(disposables);
         }
 
+        public IReadOnlyVariable<IState> ActiveLeaf => _activeLeaf;
         protected TState CurrentState => _currentState.State;
         
         public void Dispose()
@@ -92,9 +96,26 @@ namespace Gameplay.Features.StateMachine
 
         private void SwitchState(StateNode<TState> nextState)
         {
+            _childLeafDisposable?.Dispose();
+            _childLeafDisposable = null;
+            
             _currentState?.State.Exit();
             _currentState = nextState;
-            _currentState.State.Enter();
+
+            TState state = _currentState.State;
+
+            if (state is IActiveLeafProvider nested)
+            {
+                _childLeafDisposable = nested.ActiveLeaf.Subscribe((_, leaf) => _activeLeaf.Value = leaf);
+                state.Enter();
+                _activeLeaf.Value = nested.ActiveLeaf.Value;
+            }
+            else
+            {
+                state.Enter();
+                _activeLeaf.Value = state;
+            }
         }
+
     }
 }

@@ -1,4 +1,4 @@
-﻿using Cysharp.Threading.Tasks;
+﻿using Contexts.Scripts.Utilities.Reactive;
 using Gameplay.Features.PlayerInput;
 using Gameplay.Features.StateMachine;
 using Template.Features.NewInputFeature;
@@ -6,43 +6,38 @@ using UnityEngine;
 
 namespace Gameplay.Features.GameplayStates
 {
-    public class PreparationState : State, IUpdatableState
+    public class PreparationState : State, IUpdatableState, IDisplayableState, ITimedState
     {
         private readonly IInputProviderManager _inputProviderManager;
 
-        private bool _isOver;
-        
-        public bool IsOver => _isOver;
+        private const float Duration = 3f;
+
+        private readonly ReactiveVariable<float> _timeLeft = new ReactiveVariable<float>();
+        private float _time;
+
+        public string DisplayName => "Preparation";
+        public IReadOnlyVariable<float> TimeLeft => _timeLeft;
+        public bool IsOver => _time >= Duration;
 
         public PreparationState(IInputProviderManager inputProviderManager)
         {
             _inputProviderManager = inputProviderManager;
         }
 
-        public async override void Enter()
+        public override void Enter()
         {
             base.Enter();
-            
-            Debug.Log("ENTER PreparationState");
-            
-            _inputProviderManager.EnableProvider<DefenseInputProvider>();
 
-            await StartTimer();
+            _time = 0f;
+            _timeLeft.Value = Duration;
+
+            _inputProviderManager.EnableProvider<DefenseInputProvider>();
         }
 
         public void Update(float deltaTime)
         {
-        }
-
-        public override void Exit()
-        {
-            base.Exit();
-        }
-
-        private async UniTask StartTimer()
-        {
-            await UniTask.WaitForSeconds(3);
-            _isOver = true;
+            _time += deltaTime;
+            _timeLeft.Value = Mathf.Max(0f, Duration - _time);
         }
     }
 }

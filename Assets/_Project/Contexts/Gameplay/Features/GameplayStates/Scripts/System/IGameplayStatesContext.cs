@@ -1,8 +1,12 @@
-﻿namespace Gameplay.Features.GameplayStates
+﻿using Contexts.Scripts.Utilities.Reactive;
+using Gameplay.Features.StateMachine;
+
+namespace Gameplay.Features.GameplayStates
 {
     public interface IGameplayStatesContext
     {
-        void Run();
-        void Update(float deltaTime);
+        public IReadOnlyVariable<IState> ActiveLeaf { get; }
+        public void Run();
+        public void Update(float deltaTime);
     }
 }

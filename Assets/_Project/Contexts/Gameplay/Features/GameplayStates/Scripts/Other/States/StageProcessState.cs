@@ -22,7 +22,7 @@ namespace Gameplay.Features.GameplayStates
         {
             base.Enter();
             
-            Debug.Log($"ENTER StageProcessState");
+            Debug.Log("StageProcessState");
             
             _stageProviderService.SwitchToNextStage();
             _stageProviderService.StartCurrent();

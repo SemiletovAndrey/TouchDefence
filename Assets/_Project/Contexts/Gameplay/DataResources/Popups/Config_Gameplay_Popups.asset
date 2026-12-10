@@ -12,4 +12,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aa5a168855ef467e9cb58f15995efcca, type: 3}
   m_Name: Config_Gameplay_Popups
   m_EditorClassIdentifier: Assembly-CSharp::Template.Features.Popups.PopupConfig
-  _addressableEntries: []
+  _addressableEntries:
+  - Type: 1
+    Pooled: 0
+    Prefab:
+      m_AssetGUID: 5fcc74b83ca395e4b885fae19407dcde
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    KeepLoaded: 0
+  - Type: 2
+    Pooled: 0
+    Prefab:
+      m_AssetGUID: 32f5d006ca13cae40bbdf6847b0849dd
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    KeepLoaded: 0

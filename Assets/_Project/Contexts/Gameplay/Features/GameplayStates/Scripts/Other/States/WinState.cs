@@ -1,9 +1,10 @@
 ﻿using Cysharp.Threading.Tasks;
+using Gameplay.Features.Stages;
+using Gameplay.Features.Stages.Presenters;
 using Gameplay.Features.StateMachine;
-using Persistance.Features.EntityCore;
 using Persistance.Features.LevelProgression;
-using Template.Features.GameStateMachine;
 using Template.Features.NewInputFeature;
+using Template.Features.Popups;
 using UnityEngine;
 
 namespace Gameplay.Features.GameplayStates
@@ -11,35 +12,27 @@ namespace Gameplay.Features.GameplayStates
     public class WinState : EndGameState, IUpdatableState
     {
         private readonly ILevelCompletionService _levelCompletionService;
-        private readonly IGameStateMachine _gameStateMachine;
-        private readonly IEntityWorld _entityWorld;
+        private readonly IPopupSystem _popupSystem;
 
         public WinState(IInputProviderManager inputProviderManager,
-            ILevelCompletionService levelCompletionService,
-            IGameStateMachine gameStateMachine, IEntityWorld entityWorld) : base(inputProviderManager)
+            ILevelCompletionService levelCompletionService, IPopupSystem popupSystem) : base(inputProviderManager)
         {
             _levelCompletionService = levelCompletionService;
-            _gameStateMachine = gameStateMachine;
-            _entityWorld = entityWorld;
+            _popupSystem = popupSystem;
         }
 
         public override void Enter()
         {
             base.Enter();
             
+            Debug.Log("WIN STATE");
             _levelCompletionService.CompleteAsync().Forget();
 
-            ResetToMenu().Forget();
+            _popupSystem.Open<WinPopup, EmptyPopupPayload, IWinPopupView, WinPopupPresenter>(new());
         }
 
         public void Update(float deltaTime)
         {
-        }
-
-        private async UniTask ResetToMenu()
-        {
-            await UniTask.WaitForSeconds(5);
-            _gameStateMachine.Enter<MenuState>();
         }
     }
 }

@@ -1,6 +1,8 @@
 ﻿using Cysharp.Threading.Tasks;
+using Gameplay.Features.GameplayStates;
 using Persistance.Features.Wallet;
 using Template.Features.Presenters;
+using Template.Features.UIExtensions;
 
 namespace Gameplay.Features.Hud
 {
@@ -10,6 +12,7 @@ namespace Gameplay.Features.Hud
         private readonly IPresenterFactory _presenterFactory;
         
         private WalletPresenter _walletPresenter;
+        private GameplayStatePresenter _gameplayStatePresenter;
 
         public HudScreenPresenter(IHudView hudView, IPresenterFactory presenterFactory)
         {
@@ -20,6 +23,8 @@ namespace Gameplay.Features.Hud
         public void Init()
         {
             _walletPresenter = _presenterFactory.Create<WalletPresenter, IWalletView>(_hudView.WalletView);
+            _gameplayStatePresenter = _presenterFactory.Create<GameplayStatePresenter, TextView>(_hudView.StageTextView);
+            _gameplayStatePresenter.Init();
         }
 
         public UniTask Activate(HudScreenPayload payload)

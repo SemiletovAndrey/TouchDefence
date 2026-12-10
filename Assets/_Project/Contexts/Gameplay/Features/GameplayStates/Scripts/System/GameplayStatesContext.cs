@@ -1,4 +1,6 @@
 ﻿using System;
+using Contexts.Scripts.Utilities.Reactive;
+using Gameplay.Features.StateMachine;
 using Persistance.Features.GameLoopFeature;
 
 namespace Gameplay.Features.GameplayStates
@@ -13,6 +15,8 @@ namespace Gameplay.Features.GameplayStates
         {
             _gameplayStateMachine = statesFactory.CreateGameplayStateMachine();
         }
+
+        public IReadOnlyVariable<IState> ActiveLeaf => _gameplayStateMachine.ActiveLeaf;
 
         public void Run()
         {

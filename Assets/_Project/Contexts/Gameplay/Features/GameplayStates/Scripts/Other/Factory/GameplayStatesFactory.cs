@@ -6,6 +6,7 @@ using Persistance.Features.EntityCore;
 using Persistance.Features.LevelProgression;
 using Template.Features.GameStateMachine;
 using Template.Features.NewInputFeature;
+using Template.Features.Popups;
 using Template.Scripts.Utils;
 
 namespace Gameplay.Features.GameplayStates
@@ -19,7 +20,7 @@ namespace Gameplay.Features.GameplayStates
         private readonly IGameStateMachine _gameStateMachine;
         private readonly IInputProviderManager _inputProviderManager;
         private readonly IClickRouter _clickRouter;
-        private readonly IEntityWorld _entityWorld;
+        private readonly IPopupSystem _popupSystem;
         private readonly ExplosionClickAction _explosionClickAction;
         private readonly PlaceMineClickAction _placeMineClickAction;
 
@@ -31,7 +32,7 @@ namespace Gameplay.Features.GameplayStates
             IInputProviderManager inputProviderManager,
             IClickRouter clickRouter,
             ExplosionClickAction explosionClickAction,
-            PlaceMineClickAction placeMineClickAction, IEntityWorld entityWorld)
+            PlaceMineClickAction placeMineClickAction, IPopupSystem popupSystem)
         {
             _stageProviderService = stageProviderService;
             _defenseTargetService = defenseTargetService;
@@ -42,7 +43,7 @@ namespace Gameplay.Features.GameplayStates
             _clickRouter = clickRouter;
             _explosionClickAction = explosionClickAction;
             _placeMineClickAction = placeMineClickAction;
-            _entityWorld = entityWorld;
+            _popupSystem = popupSystem;
         }
 
         public RestState CreateRestState()
@@ -62,12 +63,12 @@ namespace Gameplay.Features.GameplayStates
 
         public WinState CreateWinState()
         {
-            return new WinState(_inputProviderManager, _levelCompletionService, _gameStateMachine, _entityWorld);
+            return new WinState(_inputProviderManager, _levelCompletionService, _popupSystem);
         }
 
         public DefeatState CreateDefeatState()
         {
-            return new DefeatState(_inputProviderManager, _gameStateMachine);
+            return new DefeatState(_inputProviderManager, _popupSystem);
         }
 
         public GameplayStateMachine CreateGameplayStateMachine()
