@@ -141,7 +141,6 @@ namespace Gameplay.Features.Stages
 
         private void ProcessEnd()
         {
-            Debug.Log("ProcessEnd");
             _inProcess = false;
             _completed.Invoke();
         }

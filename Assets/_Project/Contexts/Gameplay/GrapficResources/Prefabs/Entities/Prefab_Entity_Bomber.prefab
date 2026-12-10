@@ -1,5 +1,36 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1119428520274754081
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1591942604275077051}
+  m_Layer: 7
+  m_Name: HealthBarPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 5721338939258241955, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1591942604275077051
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1119428520274754081}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 1.71, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8468486764464170444}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &5190920971929261734
 GameObject:
   m_ObjectHideFlags: 0
@@ -278,7 +309,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4838010239395573067, guid: 3181d85784d49ed4ca1ef04b0ccd3f47, type: 3}
       propertyPath: _exposed.Array.size
-      value: 3
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 4838010239395573067, guid: 3181d85784d49ed4ca1ef04b0ccd3f47, type: 3}
       propertyPath: '_views.Array.data[0]'
@@ -313,6 +344,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1863980999231208599}
     - target: {fileID: 4838010239395573067, guid: 3181d85784d49ed4ca1ef04b0ccd3f47, type: 3}
+      propertyPath: '_exposed.Array.data[3]'
+      value: 
+      objectReference: {fileID: 373434202747381065}
+    - target: {fileID: 4838010239395573067, guid: 3181d85784d49ed4ca1ef04b0ccd3f47, type: 3}
       propertyPath: _registrators.Array.size
       value: 2
       objectReference: {fileID: 0}
@@ -345,6 +380,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 732499720321221276, guid: 3181d85784d49ed4ca1ef04b0ccd3f47, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1570711830061408590}
+    - targetCorrespondingSourceObject: {fileID: 732499720321221276, guid: 3181d85784d49ed4ca1ef04b0ccd3f47, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1591942604275077051}
     - targetCorrespondingSourceObject: {fileID: 7216010066672326998, guid: 3181d85784d49ed4ca1ef04b0ccd3f47, type: 3}
       insertIndex: -1
       addedObject: {fileID: 3718433858339134265}
@@ -364,6 +402,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5389213347726516393, guid: 3181d85784d49ed4ca1ef04b0ccd3f47, type: 3}
       insertIndex: -1
       addedObject: {fileID: -5096658917209340349}
+    - targetCorrespondingSourceObject: {fileID: 5389213347726516393, guid: 3181d85784d49ed4ca1ef04b0ccd3f47, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 373434202747381065}
   m_SourcePrefab: {fileID: 100100000, guid: 3181d85784d49ed4ca1ef04b0ccd3f47, type: 3}
 --- !u!114 &1863980999231208599 stripped
 MonoBehaviour:
@@ -477,6 +518,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Gameplay.Features.LifeCycle.CollidersDisabledOnDeath
   _items:
   - {fileID: 24845905686792942}
+--- !u!114 &373434202747381065
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3847784621037209593}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ae8dadd485d48459adb975ce3b32863, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Gameplay.Features.LifeCycle.HealthBarPoint
+  Transform: {fileID: 1591942604275077051}
 --- !u!4 &8468486764464170444 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 732499720321221276, guid: 3181d85784d49ed4ca1ef04b0ccd3f47, type: 3}

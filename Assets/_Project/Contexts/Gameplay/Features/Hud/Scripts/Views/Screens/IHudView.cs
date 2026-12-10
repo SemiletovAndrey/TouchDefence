@@ -1,4 +1,5 @@
-﻿using Persistance.Features.Wallet;
+﻿using Gameplay.Features.EntityCore.Features.LifeCycle;
+using Persistance.Features.Wallet;
 using Template.Features.UIExtensions;
 
 namespace Gameplay.Features.Hud
@@ -7,5 +8,6 @@ namespace Gameplay.Features.Hud
     {
         public IWalletView WalletView { get; }
         public TextView StageTextView { get; }
+        public IEntitiesHealthDisplay EntitiesHealthDisplay { get; }
     }
 }

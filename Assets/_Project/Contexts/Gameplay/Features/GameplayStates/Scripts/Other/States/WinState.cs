@@ -25,7 +25,6 @@ namespace Gameplay.Features.GameplayStates
         {
             base.Enter();
             
-            Debug.Log("WIN STATE");
             _levelCompletionService.CompleteAsync().Forget();
 
             _popupSystem.Open<WinPopup, EmptyPopupPayload, IWinPopupView, WinPopupPresenter>(new());

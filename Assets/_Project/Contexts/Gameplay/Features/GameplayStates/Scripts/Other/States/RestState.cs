@@ -29,9 +29,7 @@ namespace Gameplay.Features.GameplayStates
         public override void Enter()
         {
             base.Enter();
-
-            Debug.Log($"ENTER Rest STAGE");
-
+            
             _time = 0f;
             _timeLeft.Value = _duration;
             _clickRouter.SetAction(_placeMineClickAction);

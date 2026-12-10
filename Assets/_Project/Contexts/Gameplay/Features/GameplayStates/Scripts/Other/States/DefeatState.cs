@@ -23,7 +23,6 @@ namespace Gameplay.Features.GameplayStates
             base.Enter();
             
             _popupSystem.Open<DefeatPopup, EmptyPopupPayload, IDefeatPopupView, DefeatPopupPresenter>(new());
-
         }
 
         public void Update(float deltaTime)
