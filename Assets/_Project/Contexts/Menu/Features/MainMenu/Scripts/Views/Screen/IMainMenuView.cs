@@ -10,6 +10,5 @@ namespace Menu.Features.MainMenu.Scripts
         public PlayerStatsView PlayerStatsView { get; }
         
         public event Action PlayClicked;
-        public event Action OpenPopupClicked;
     }
 }

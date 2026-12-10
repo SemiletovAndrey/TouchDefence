@@ -15,7 +15,6 @@ namespace Menu.Features.MainMenu.Scripts
     public class MainMenuScreenView : AnimatedActivatableScreen<MainMenuScreenPayload>, IMainMenuView
     {
         [SerializeField] private UIButton _playButton;
-        [SerializeField] private UIButton _openPopupButton;
         
         [SerializeField] private WalletView _walletView;
         [SerializeField] private PlayerStatsView _playerStatsView;
@@ -36,7 +35,6 @@ namespace Menu.Features.MainMenu.Scripts
         }
 
         public event Action PlayClicked;
-        public event Action OpenPopupClicked;
         
         public WalletView WalletView => _walletView;
         public PlayerStatsView PlayerStatsView => _playerStatsView;
@@ -44,7 +42,6 @@ namespace Menu.Features.MainMenu.Scripts
         public override UniTask Activate(MainMenuScreenPayload data)
         {
             _playButton.AssignAction(OnPlayClicked);
-            _openPopupButton.AssignAction(OnOpenPopupClicked);
             return UniTask.CompletedTask;
         }
 
@@ -63,11 +60,6 @@ namespace Menu.Features.MainMenu.Scripts
         private void OnPlayClicked()
         {
             PlayClicked?.Invoke();
-        }
-
-        private void OnOpenPopupClicked()
-        {
-            OpenPopupClicked?.Invoke();
         }
 
         [ContextMenu("Add money")]

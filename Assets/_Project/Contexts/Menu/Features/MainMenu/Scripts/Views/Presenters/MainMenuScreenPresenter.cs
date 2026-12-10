@@ -12,7 +12,6 @@ namespace Menu.Features.MainMenu
 {
     public class MainMenuScreenPresenter : IScreenPresenter<MainMenuScreenPayload>
     {
-        private readonly IMainMenuSystem _menuSystem;
         private readonly IMainMenuView _view;
         private readonly IPopupSystem _popupSystem;
         private readonly IPresenterFactory _presenterFactory;
@@ -23,10 +22,9 @@ namespace Menu.Features.MainMenu
         private WalletPresenter _presenter;
         private PlayerStatsPresenter _playerStatsPresenter;
 
-        public MainMenuScreenPresenter(IMainMenuSystem menuSystem, IMainMenuView view, IPopupSystem popupSystem,
+        public MainMenuScreenPresenter(IMainMenuView view, IPopupSystem popupSystem,
             IPresenterFactory presenterFactory, IScreenNavigator screenNavigator, ILevelProgressionService levelProgressionService)
         {
-            _menuSystem = menuSystem;
             _view = view;
             _popupSystem = popupSystem;
             _presenterFactory = presenterFactory;
@@ -40,7 +38,6 @@ namespace Menu.Features.MainMenu
             _playerStatsPresenter = _presenterFactory.Create<PlayerStatsPresenter, IPlayerStatsView>(_view.PlayerStatsView);
             
             _view.PlayClicked += OnPlayClicked;
-            _view.OpenPopupClicked += OnOpenPopupClicked;
         }
 
         public UniTask Activate(MainMenuScreenPayload screenPayload)
@@ -56,15 +53,9 @@ namespace Menu.Features.MainMenu
             _payload?.OnPlay?.Invoke(randomLevel);
         }
 
-        private void OnOpenPopupClicked()
-        {
-            _screenNavigator.NavigateTo<ChoiceLevelItem, ChoiceLevelPayload>(new ChoiceLevelPayload());
-        }
-
         public void Dispose()
         {
             _view.PlayClicked -= OnPlayClicked;
-            _view.OpenPopupClicked -= OnOpenPopupClicked;
             
             _presenter?.Dispose();
         }

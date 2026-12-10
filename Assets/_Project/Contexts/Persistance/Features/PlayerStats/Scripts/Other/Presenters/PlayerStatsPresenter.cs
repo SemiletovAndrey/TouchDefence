@@ -22,7 +22,6 @@ namespace Persistance.Features.PlayerStats
         public void Init()
         {
             UpdateTextView(_amountWins.Value);
-            _iconTextView.SetVisibleIcon(false);
 
             _disposable = _amountWins.Subscribe(OnWinsUpdate);
         }
