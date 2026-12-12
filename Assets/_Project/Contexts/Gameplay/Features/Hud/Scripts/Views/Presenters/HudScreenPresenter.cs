@@ -2,6 +2,8 @@
 using Gameplay.Features.EntityCore.Features.LifeCycle;
 using Gameplay.Features.EntityCore.Features.LifeCycle.Presenters;
 using Gameplay.Features.GameplayStates;
+using Gameplay.Features.PlayerActions;
+using Gameplay.Features.PlayerActions.Presenters;
 using Persistance.Features.Wallet;
 using Template.Features.Presenters;
 using Template.Features.UIExtensions;
@@ -16,6 +18,7 @@ namespace Gameplay.Features.Hud
         private WalletPresenter _walletPresenter;
         private GameplayStatePresenter _gameplayStatePresenter;
         private EntityHealthDisplayPresenter _entityHealthDisplayPresenter;
+        private PlayerActionsPanelPresenter _playerActionsPanelPresenter;
 
         public HudScreenPresenter(IHudView hudView, IPresenterFactory presenterFactory)
         {
@@ -33,6 +36,11 @@ namespace Gameplay.Features.Hud
             _entityHealthDisplayPresenter =
                 _presenterFactory.Create<EntityHealthDisplayPresenter, IEntitiesHealthDisplay>(_hudView
                     .EntitiesHealthDisplay);
+
+            _playerActionsPanelPresenter =
+                _presenterFactory.Create<PlayerActionsPanelPresenter, IPlayerActionsPanelView>(_hudView
+                    .PlayerActionsPanelView);
+            _playerActionsPanelPresenter.Init();
         }
 
         public UniTask Activate(HudScreenPayload payload)
@@ -42,6 +50,10 @@ namespace Gameplay.Features.Hud
 
         public void Dispose()
         {
+            _walletPresenter.Dispose();
+            _gameplayStatePresenter.Dispose();
+            _entityHealthDisplayPresenter.Dispose();
+            _playerActionsPanelPresenter.Dispose();
         }
     }
 }

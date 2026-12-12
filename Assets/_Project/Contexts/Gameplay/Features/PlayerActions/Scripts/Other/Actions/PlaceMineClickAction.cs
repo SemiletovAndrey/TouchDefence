@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace Gameplay.Features.PlayerActions
 {
-    public class PlaceMineClickAction : IClickAction
+    public class PlaceMineClickAction : IPlayerAction
     {
         private const float RayHeight = 50f;
 
@@ -23,6 +23,10 @@ namespace Gameplay.Features.PlayerActions
             _walletService = walletService;
             _entityConfigService = entityConfigService;
         }
+        
+        public PlayerActionType Type => PlayerActionType.Mine;
+        public CurrencyTypes CostCurrency => CurrencyTypes.Gold;
+        public int Cost => _entityConfigService.Get<MineEntityConfig>(EntityType.Mine).Cost;
 
         public void Execute(Vector3 worldPoint)
         {

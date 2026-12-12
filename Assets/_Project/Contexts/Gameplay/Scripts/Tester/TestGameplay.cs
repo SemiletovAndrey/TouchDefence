@@ -13,20 +13,17 @@ namespace Contexts.Gameplay.Scripts
         private IEntityFactory _entityFactory;
         private IBrainsFactory _brainsFactory;
         private IClickRouter _clickRouter;
-        private PlaceMineClickAction  _clickAction;
         private IInputProviderManager _inputProviderManager;
 
         private Entity _enemy1;
         private Entity _enemy2;
 
         [Inject]
-        public void Construct(IEntityFactory entityFactory, IBrainsFactory brainsFactory, IClickRouter clickRouter,
-            PlaceMineClickAction clickAction, IInputProviderManager inputProviderManager)
+        public void Construct(IEntityFactory entityFactory, IBrainsFactory brainsFactory, IClickRouter clickRouter, IInputProviderManager inputProviderManager)
         {
             _entityFactory = entityFactory;
             _brainsFactory = brainsFactory;
             _clickRouter = clickRouter;
-            _clickAction = clickAction;
             _inputProviderManager = inputProviderManager;
         }
 
@@ -39,8 +36,6 @@ namespace Contexts.Gameplay.Scripts
 
             //_brainsFactory.Create(_enemy1, EntityType.Bomber);
             //_brainsFactory.Create(_enemy2, EntityType.Bomber);
-            
-            _clickRouter.SetAction(_clickAction);
         }
     }
 }

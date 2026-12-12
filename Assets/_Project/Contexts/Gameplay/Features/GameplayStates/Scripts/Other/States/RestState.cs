@@ -11,16 +11,14 @@ namespace Gameplay.Features.GameplayStates
         private float _time;
         private readonly ReactiveVariable<float> _timeLeft = new ReactiveVariable<float>();
 
-        private readonly IClickRouter _clickRouter;
-        private readonly PlaceMineClickAction _placeMineClickAction;
+        private readonly IPlayerActionsService _playerActionsService;
 
         public string DisplayName => "Rest";
 
-        public RestState(float duration, IClickRouter clickRouter, PlaceMineClickAction placeMineClickAction)
+        public RestState(float duration, IPlayerActionsService playerActionsService)
         {
             _duration = duration;
-            _clickRouter = clickRouter;
-            _placeMineClickAction = placeMineClickAction;
+            _playerActionsService = playerActionsService;
         }
 
         public bool IsOver => _time >= _duration;
@@ -32,7 +30,7 @@ namespace Gameplay.Features.GameplayStates
             
             _time = 0f;
             _timeLeft.Value = _duration;
-            _clickRouter.SetAction(_placeMineClickAction);
+            _playerActionsService.SetAvailable(this, PlayerActionType.Mine);
         }
 
         public void Update(float deltaTime)
@@ -45,7 +43,7 @@ namespace Gameplay.Features.GameplayStates
         {
             base.Exit();
 
-            _clickRouter.ClearAction(_placeMineClickAction);
+            _playerActionsService.Clear(this);
         }
     }
 }

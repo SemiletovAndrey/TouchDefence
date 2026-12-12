@@ -17,38 +17,30 @@ namespace Gameplay.Features.GameplayStates
         private readonly IDefenseTargetService _defenseTargetService;
         private readonly ICurrentLevelService _currentLevel;
         private readonly ILevelCompletionService _levelCompletionService;
-        private readonly IGameStateMachine _gameStateMachine;
         private readonly IInputProviderManager _inputProviderManager;
-        private readonly IClickRouter _clickRouter;
         private readonly IPopupSystem _popupSystem;
-        private readonly ExplosionClickAction _explosionClickAction;
-        private readonly PlaceMineClickAction _placeMineClickAction;
+        private readonly IPlayerActionsService _playerActionsService;
 
         public GameplayStatesFactory(IStageProviderService stageProviderService,
             IDefenseTargetService defenseTargetService,
             ICurrentLevelService currentLevel,
             ILevelCompletionService levelCompletionService,
-            IGameStateMachine gameStateMachine,
             IInputProviderManager inputProviderManager,
-            IClickRouter clickRouter,
-            ExplosionClickAction explosionClickAction,
-            PlaceMineClickAction placeMineClickAction, IPopupSystem popupSystem)
+            IPopupSystem popupSystem,
+            IPlayerActionsService playerActionsService)
         {
             _stageProviderService = stageProviderService;
             _defenseTargetService = defenseTargetService;
             _currentLevel = currentLevel;
             _levelCompletionService = levelCompletionService;
-            _gameStateMachine = gameStateMachine;
             _inputProviderManager = inputProviderManager;
-            _clickRouter = clickRouter;
-            _explosionClickAction = explosionClickAction;
-            _placeMineClickAction = placeMineClickAction;
             _popupSystem = popupSystem;
+            _playerActionsService = playerActionsService;
         }
 
         public RestState CreateRestState()
         {
-            return new RestState(_currentLevel.Config.RestDuration, _clickRouter, _placeMineClickAction);
+            return new RestState(_currentLevel.Config.RestDuration, _playerActionsService);
         }
 
         public PreparationState CreatePreparationState()
@@ -58,7 +50,7 @@ namespace Gameplay.Features.GameplayStates
 
         public StageProcessState CreateStageProcessState()
         {
-            return new StageProcessState(_stageProviderService, _clickRouter, _explosionClickAction);
+            return new StageProcessState(_stageProviderService, _playerActionsService);
         }
 
         public WinState CreateWinState()

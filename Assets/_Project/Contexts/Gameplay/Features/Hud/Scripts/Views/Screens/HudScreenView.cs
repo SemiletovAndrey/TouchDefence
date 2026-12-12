@@ -1,5 +1,6 @@
 ﻿using Cysharp.Threading.Tasks;
 using Gameplay.Features.EntityCore.Features.LifeCycle;
+using Gameplay.Features.PlayerActions;
 using Persistance.Features.Wallet;
 using Template.Features.ScreenNavigator;
 using Template.Features.UIExtensions;
@@ -12,10 +13,12 @@ namespace Gameplay.Features.Hud
         [SerializeField] private WalletView _walletView;
         [SerializeField] private TextView _stageTextView;
         [SerializeField] private EntitiesHealthDisplay _entitiesHealthDisplay;
+        [SerializeField] private PlayerActionsPanelView _playerActionsPanelView;
         
         public IWalletView WalletView => _walletView;
         public TextView StageTextView => _stageTextView;
         public IEntitiesHealthDisplay EntitiesHealthDisplay => _entitiesHealthDisplay;
+        public IPlayerActionsPanelView PlayerActionsPanelView => _playerActionsPanelView;
 
         public override UniTask Activate(HudScreenPayload data)
         {

@@ -8,9 +8,10 @@ namespace Gameplay.Features.PlayerActions
         protected override void InstallBindings()
         {
             BindAsSingle<IClickRouter, ClickRouter>();
-            
-            Container.Bind<ExplosionClickAction>().AsSingle();
-            Container.Bind<PlaceMineClickAction>().AsSingle();
+            BindAsSingle<IPlayerActionsService, PlayerActionsService>();
+
+            Container.Bind<IPlayerAction>().To<ExplosionClickAction>().AsSingle();
+            Container.Bind<IPlayerAction>().To<PlaceMineClickAction>().AsSingle();
         }
 
         protected override UniTask InitServices()

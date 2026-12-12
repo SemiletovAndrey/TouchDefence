@@ -8,14 +8,12 @@ namespace Gameplay.Features.GameplayStates
     public class StageProcessState : State, IUpdatableState
     {
         private readonly IStageProviderService _stageProviderService;
-        private readonly IClickRouter _clickRouter;
-        private readonly ExplosionClickAction _explosionClickAction;
+        private readonly IPlayerActionsService _playerActionsService;
 
-        public StageProcessState(IStageProviderService stageProviderService, IClickRouter clickRouter, ExplosionClickAction explosionClickAction)
+        public StageProcessState(IStageProviderService stageProviderService, IPlayerActionsService playerActionsService)
         {
             _stageProviderService = stageProviderService;
-            _clickRouter = clickRouter;
-            _explosionClickAction = explosionClickAction;
+            _playerActionsService = playerActionsService;
         }
 
         public override void Enter()
@@ -25,7 +23,7 @@ namespace Gameplay.Features.GameplayStates
             _stageProviderService.SwitchToNextStage();
             _stageProviderService.StartCurrent();
             
-            _clickRouter.SetAction(_explosionClickAction);
+            _playerActionsService.SetAvailable(this, PlayerActionType.Explosion);
         }
 
         public void Update(float deltaTime)
@@ -38,6 +36,8 @@ namespace Gameplay.Features.GameplayStates
             base.Exit();
             
             _stageProviderService.CleanupCurrent();
+            
+            _playerActionsService.Clear(this);
         }
     }
 }
